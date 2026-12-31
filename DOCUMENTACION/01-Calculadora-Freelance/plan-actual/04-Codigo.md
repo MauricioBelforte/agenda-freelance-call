@@ -14,6 +14,7 @@ Los cambios sin confirmar se rastrean por fecha mediante `pendientesServidor`. U
 - `js/db.js`: Valida y persiste tarifas no negativas de Audio y Video; conserva el monto por hora y exporta/importa la configuración.
 - `index.html` / `js/app.js`: Engranaje y diálogo de tarifas; recalcula el día y el mes al guardar. Las filas se etiquetan para el layout responsive y los comentarios se muestran completos.
 - `css/app.css`: Estilos del diálogo de configuración y presentación de actividades como tarjetas en pantallas pequeñas.
+- `css/app.css`: `.monthly-header select option` aplica fondo oscuro y texto claro a las opciones del desplegable mensual.
 
 ## Nota Técnica: Scripts Convencionales (No ES Modules)
 Se optó por **scripts convencionales** (`<script src="...">`) en vez de ES Modules (`type="module"`) para que la aplicación funcione directamente abierta desde el sistema de archivos (`file://`) sin necesidad de un servidor HTTP local. Las funciones se exponen en `window` para compartir entre archivos.

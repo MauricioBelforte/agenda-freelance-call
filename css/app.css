@@ -1096,6 +1096,11 @@ tr:hover td {
   cursor: pointer;
 }
 
+.monthly-header select option {
+  background-color: hsl(var(--bg-secondary));
+  color: hsl(var(--text-primary));
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -96,4 +96,5 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Agregar barras de desplazamiento a la tabla de llamadas y conservar visibles el resumen y el pie
 - [x] Probar el renderizado con 60 llamadas sintéticas aisladas y documentar el alcance visual verificado
 - [x] Generar una build local actualizada sin sobrescribir la instancia en uso
-- [ ] Confirmar manualmente que el scroll alcanza la última llamada en la aplicación de escritorio
+- [x] Confirmar manualmente que el scroll alcanza la última llamada en la aplicación de escritorio con 60 registros sintéticos
+- [x] Corregir el contraste del desplegable de meses de la calculadora mensual web

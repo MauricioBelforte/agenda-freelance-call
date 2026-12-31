@@ -10,12 +10,13 @@ Este archivo centraliza las mejoras reportadas y su estado. Las especificaciones
 - [x] Corregir el fondo gradiente y evitar el desbordamiento horizontal al reducir la ventana.
 - [x] Aumentar la legibilidad web, aprovechar el ancho disponible y reorganizar las actividades para pantallas pequeñas.
 - [x] Adaptar el tamaño inicial de la ventana Python a la pantalla y añadir scroll a la tabla de llamadas.
+- [x] Corregir el contraste del fondo de las opciones del desplegable mensual en la versión web.
+- [x] Confirmar con 60 registros sintéticos que el scroll de escritorio alcanza la última llamada y conserva visible el resumen.
 - [x] Hacer compatible la lectura de fichas JSON con Windows PowerShell 5.1 y dar errores explícitos al fallar la recuperación.
 
 ## Pendientes
 - [ ] Recuperar `data/exports/2026-08-14.json`: el archivo no se puede leer desde OneDrive y no se encontró un backup JSON válido. Restaurar desde el historial de versiones de OneDrive o una copia externa; no sobrescribir el original sin verificarla.
 - [ ] Validar con el cliente la interacción completa de formularios de escritorio y la ubicación definitiva de sus datos.
-- [ ] Confirmar manualmente que el scroll de la tabla de escritorio permite llegar a la última llamada.
 
 ## Decisiones registradas
 - Aplicaciones web y escritorio coexistirán; la app de escritorio no migra ni sustituye la web.

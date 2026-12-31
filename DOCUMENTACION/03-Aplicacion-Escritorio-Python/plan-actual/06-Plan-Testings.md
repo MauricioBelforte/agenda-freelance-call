@@ -26,4 +26,4 @@
 - Verificar que el `.exe` inicia en Windows sin instalación de Python ni consola adicional.
 - Probar resoluciones 1920x1080, 1366x768, 1024x600 y 720x600; la geometría inicial no debe exceder la pantalla.
 - Cargar 60 llamadas sintéticas aisladas; todas deben renderizarse, la tabla debe mostrar barras de scroll y el resumen/estado deben permanecer visibles.
-- Confirmar manualmente que el scroll alcanza la última llamada y que no se modifican datos reales.
+- Mover manualmente la barra vertical hasta el extremo inferior; deben verse las últimas llamadas, incluida la 60, mientras el resumen y el estado permanecen visibles. Usar exclusivamente datos sintéticos aislados.

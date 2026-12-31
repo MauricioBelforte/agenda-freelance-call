@@ -15,7 +15,7 @@ Prototipo funcional implementado como producto independiente de la web. Guarda u
 - `dist/AgendaFreelance.exe`: artefacto de build local; se genera y valida, no se mantiene como fuente versionada.
 
 ## Verificación
-22/22 pruebas unitarias y `compileall` fueron verificados en Windows para la versión actual. Al cerrar con la X se vuelve a guardar el día; la ventana solo se cierra si el guardado final funciona. El ejecutable `v1.1.0` se construyó como `dist/AgendaFreelance.exe` con PyInstaller. La medición del resumen mensual con 365 fichas indexadas y las 31 del mes cargadas fue de 0,09 s. La aceptación manual de formularios, el desplazamiento hasta la última fila y la ubicación definitiva de datos quedan pendientes de validar.
+22/22 pruebas unitarias y `compileall` fueron verificados en Windows para la versión actual. Al cerrar con la X se vuelve a guardar el día; la ventana solo se cierra si el guardado final funciona. El ejecutable `v1.1.0` se construyó como `dist/AgendaFreelance.exe` con PyInstaller. La medición del resumen mensual con 365 fichas indexadas y las 31 del mes cargadas fue de 0,09 s. Con 60 registros sintéticos se confirmó visualmente que la barra alcanza la fila 60 y deja visibles resumen y estado; la aceptación manual completa de formularios y la ubicación definitiva de datos quedan pendientes.
 
 ## Distribución
 - Release pública actual `v1.1.0`: [Agenda Freelance para Windows](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.1.0).

@@ -20,4 +20,4 @@
 - [x] Reducir la altura base de la tabla y conectar scroll vertical y horizontal
 - [x] Verificar con 60 llamadas sintéticas que se rendericen todas y que el resumen y el estado sigan visibles
 - [x] Generar una build local actualizada sin reemplazar el ejecutable que permanecía abierto
-- [ ] Confirmar manualmente que el scroll permite llegar a la última llamada
+- [x] Confirmar manualmente con 60 llamadas sintéticas que el scroll permite llegar a la última llamada

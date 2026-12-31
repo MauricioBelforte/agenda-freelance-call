@@ -32,6 +32,7 @@ La aplicación se implementa como una Single Page Application (SPA) modular estr
 ### Tabla adaptable de actividades
 - La tabla ocupa el ancho completo debajo de los paneles de registro y resumen, y las herramientas de datos aparecen al final.
 - En viewports de hasta 1200 px, cada actividad se representa como una tarjeta con etiquetas por campo, comentarios completos y acciones visibles, evitando el scroll horizontal.
+- El desplegable de meses de la calculadora mensual usa el fondo oscuro del tema y texto claro para mantener el contraste de las opciones.
 
 ---
 

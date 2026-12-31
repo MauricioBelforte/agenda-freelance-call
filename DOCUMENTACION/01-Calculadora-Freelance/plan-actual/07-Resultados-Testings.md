@@ -52,3 +52,8 @@
 - Se revisaron viewports entre 320 y 1920 px; el ancho del documento coincidió con el viewport. A 1912 px de ancho útil, `main` ocupó los 1912 px disponibles.
 - A 768 px las actividades se distribuyeron en dos columnas; en móvil se usó una columna. No se observaron desbordamientos horizontales ni solapamientos en las actividades o los resúmenes revisados.
 - Las herramientas permanecen al final de la página y las actividades ocupan su panel de ancho completo.
+
+## Contraste del desplegable mensual (2026-12-31)
+- Antes del ajuste, las opciones heredaban texto claro (`rgb(245, 245, 245)`) sobre fondo transparente, que podía mostrarse claro según el tema del sistema.
+- `css/app.css` ahora asigna a las opciones fondo `rgb(27, 23, 38)` y conserva texto `rgb(245, 245, 245)`.
+- En Chrome se comprobaron las 13 opciones: contraste calculado de **16.09:1**, superior al mínimo de 4.5:1. No se modificaron llamadas ni otros datos de la aplicación.

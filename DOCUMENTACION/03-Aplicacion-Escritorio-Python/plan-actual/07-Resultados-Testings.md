@@ -4,7 +4,7 @@
 - Release pública: [Agenda Freelance v1.1.0](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.1.0), basada en el commit `0cf9a1df714f8fe45dcc0c97a867a392a1552071`.
 - Asset `AgendaFreelance.exe`: 10.916.619 bytes; SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`.
 - El ejecutable descargado desde GitHub coincidió en tamaño y SHA-256 con la build validada localmente.
-- Validación asociada: 22/22 pruebas unitarias, `compileall` y build de PyInstaller aprobados. La revisión con 60 llamadas confirmó el resumen y el pie visibles; el desplazamiento manual hasta la última llamada sigue pendiente.
+- Validación asociada: 22/22 pruebas unitarias, `compileall` y build de PyInstaller aprobados. Una prueba visual aislada con 60 llamadas confirmó que la fila 60 se alcanza con la barra vertical y que resumen y pie siguen visibles (detalle al final de este documento).
 
 ## Tarifas configurables y build `v1.1.0` (2026-12-31)
 - `python -m unittest discover -s tests -v`: 21/21 pruebas aprobadas, incluyendo persistencia atómica, corrupción de tarifas, cero, rechazo de valores inválidos, importación/exportación y compatibilidad con backups anteriores.
@@ -37,5 +37,11 @@ No se completó el ingreso interactivo en los campos de Tkinter mediante la auto
 - `python -m unittest discover -s tests -v`: 22/22 pruebas aprobadas; la prueba nueva renderiza las 60 llamadas de una ficha sintética y confirma el orden inicial/final.
 - `python -m compileall -q app.py almacenamiento.py calculos.py tests`: correcto. Las geometrías calculadas para 1920x1080, 1366x768, 1024x600 y 720x600 quedaron dentro de sus resoluciones.
 - PyInstaller 6.22.3 construyó correctamente un ejecutable de prueba en el directorio temporal de la sesión. La captura visual mostró 11 filas, la barra vertical, el resumen de 60 llamadas y el estado de ficha cargada sin quedar ocultos.
-- Se intentó desplazar la tabla con la automatización disponible, pero el contenido no cambió; por ello el movimiento hasta la última fila queda pendiente de confirmación manual. La ficha sintética y el ejecutable de prueba están aislados de los datos del cliente.
+- Se intentó desplazar la tabla con la automatización disponible, pero el contenido no cambió; por ello quedó pendiente una prueba manual posterior. La ficha sintética y el ejecutable de prueba estaban aislados de los datos del cliente.
 - Se copió la build validada a `dist/AgendaFreelance-actualizada.exe`: 10.916.619 bytes, SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`. No se reemplazó la instancia original abierta ni se incluyeron datos sintéticos en la build final.
+
+## Confirmación visual del desplazamiento (2026-12-31)
+- Se ejecutó una copia aislada de `AgendaFreelance.exe` con una ficha sintética de 60 llamadas, fuera de la carpeta de datos del cliente.
+- La captura inicial mostró las filas 1–12, la barra vertical y el resumen de 60 llamadas.
+- Al arrastrar la barra vertical al extremo inferior quedaron visibles las filas 49–60, incluida la llamada 60; el resumen y el estado de ficha cargada permanecieron visibles.
+- Se cerró la aplicación, se verificaron las 60 llamadas guardadas en el directorio aislado y se eliminaron ese directorio y la copia de prueba. No se alteraron datos reales.

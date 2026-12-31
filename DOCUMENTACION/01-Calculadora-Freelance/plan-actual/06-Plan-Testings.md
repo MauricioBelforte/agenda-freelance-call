@@ -22,6 +22,7 @@ Este plan detalla los escenarios de prueba unitaria y de integración diseñados
 - **Test E11 — Tabla responsive**: En 360, 768, 1024 y 1280 px, verificar ausencia de scroll horizontal, etiquetas de celda y acciones accesibles; los comentarios no deben truncarse.
 - **Test E12 — Legibilidad ampliada**: En 320, 360, 480, 600, 768, 1024, 1280 y 1920 px comprobar que el documento no exceda el viewport, que controles y resúmenes no se solapen y que las actividades mantengan una presentación legible.
 - **Test E13 — Escritorio ancho**: Confirmar que la escala tipográfica y los márgenes reducidos aprovechan el ancho de Chrome sin alterar la disposición responsive.
+- **Test E14 — Contraste del selector mensual**: Verificar las 13 opciones de `#monthly-picker` en Chrome; fondo oscuro y texto legible, con contraste mínimo de 4.5:1.
 
 ## 1. Escenarios de Pruebas Unitarias (`js/calculadora.js`)
 

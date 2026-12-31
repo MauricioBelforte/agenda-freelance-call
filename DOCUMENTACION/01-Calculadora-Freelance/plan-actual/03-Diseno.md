@@ -12,6 +12,7 @@
 - `db.js` valida los importes, permite cero y conserva la tarifa horaria existente. Al guardar, `app.js` actualiza las etiquetas y vuelve a renderizar el día y el resumen mensual con las tarifas vigentes.
 - Las tarifas se guardan en localStorage y se incluyen en importación/exportación JSON para mantener la configuración al transferir un backup.
 - La tabla de actividades ocupa el ancho completo; en pantallas de hasta 1200 px cada fila se presenta como una tarjeta etiquetada, con comentarios sin truncar y sin scroll horizontal.
+- Las opciones del selector mensual usan un fondo oscuro del tema y texto claro para conservar el contraste al desplegarse.
 
 ## Arquitectura de Componentes
 La calculadora de ingresos está estructurada en los siguientes módulos lógicos:
