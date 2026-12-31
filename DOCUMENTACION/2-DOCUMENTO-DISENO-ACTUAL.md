@@ -112,7 +112,8 @@ El usuario recibe un indicador del guardado: sincronizado con servidor o guardad
 ## Aplicación paralela de escritorio
 - El módulo `03-Aplicacion-Escritorio-Python` mantiene una app de escritorio separada para Windows; no altera ni reemplaza la web.
 - Se recomienda Tkinter (incluido con Python) y JSON por día con escritura atómica. Esto evita servidor residente y base de datos administrada, adecuados para un solo usuario local.
-- Se prevé empaquetado con PyInstaller y dependencia de zona horaria `tzdata`; cada producto conserva sus datos y se intercambian mediante copias JSON.
+- El ejecutable Windows se empaqueta con PyInstaller y se distribuye en [GitHub Releases](https://github.com/MauricioBelforte/agenda-freelance-call/releases/latest); incluye la dependencia de zona horaria `tzdata`, pero no los datos del cliente. Cada producto conserva sus datos y se intercambian mediante copias JSON.
+- La versión `v1.0.0` publica `AgendaFreelance.exe`; la carpeta `data` debe conservarse junto al ejecutable para mantener las fichas diarias.
 
 ### Zona Horaria
 - El servidor usa `Argentina Standard Time` (UTC-3)

@@ -74,4 +74,5 @@ Para llamadas independientes cobradas por minuto:
 - La aplicación web actual se conserva como producto funcional y no se reemplaza.
 - Se agrega en paralelo una aplicación de escritorio Windows en Python, orientada al único cliente y a ejecutar sin un servidor web diario. Ambas aplicaciones guardan sus propios JSON diarios y se mantienen independientes; se podrá transferir información mediante importación/exportación JSON.
 - La primera implementación de escritorio prioriza Tkinter, archivos JSON y escritura atómica. No se utilizará PostgreSQL ni un servicio de base de datos residente.
-- La decisión de formato de distribución y ubicación definitiva de datos se valida con el cliente antes de producir/instalar el ejecutable final.
+- El ejecutable autónomo de escritorio para Windows se publicó como `v1.0.0` en [Releases de GitHub](https://github.com/MauricioBelforte/agenda-freelance-call/releases/latest). Los JSON diarios no están incluidos en el ejecutable y se guardan en `data` junto a este.
+- La validación manual integral y la ubicación definitiva de datos siguen pendientes de confirmar con el cliente.

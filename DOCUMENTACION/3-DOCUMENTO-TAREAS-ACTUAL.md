@@ -75,3 +75,8 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Hacer compatible la lectura JSON del servidor con Windows PowerShell 5.1
 - [x] Probar recuperación desde backup y error JSON explícito cuando no existe copia válida
 - [ ] Recuperar la ficha `2026-08-14.json` desde el historial de OneDrive o una copia externa válida
+
+## Fase 11: Publicación del ejecutable Windows
+- [x] Publicar la Release `v1.0.0` con `AgendaFreelance.exe` y notas de instalación/datos
+- [x] Verificar descarga pública, tamaño y SHA-256 del ejecutable
+- [x] Documentar la publicación y mantener visible la validación manual pendiente

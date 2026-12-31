@@ -70,6 +70,12 @@ El servidor PowerShell (`backup_server.ps1`) levanta un servidor en `http://loca
   - Se crearon scripts de inicio: `iniciar_servidor.vbs`, `iniciar_agenda.bat`, `instalar_inicio_windows.bat`
   - Se documentó el componente en `DOCUMENTACION/02-Sistema-Respaldo-Automatico/`
 
+## Distribución de la aplicación de escritorio
+- Release pública: [Agenda Freelance para Windows v1.0.0](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.0.0).
+- Asset: `AgendaFreelance.exe` (10.911.770 bytes; SHA-256 `712304D2857F5F16A9CB71851E63E1F6D0C351F7710C4E514926971551480D09`).
+- Los datos no se incluyen en el ejecutable: se guardan en `data` junto a este. Para trasladarlos, copiar esa carpeta; la web y el escritorio conservan almacenes separados.
+- Pruebas automatizadas: 14/14 aprobadas. La validación manual completa de los formularios y la ubicación definitiva de datos siguen pendientes con el cliente.
+
 ## Logs de Ejecución Recientes
 - **2026-07-29**: Fix en `js/app.js` — Se eliminó la desestructuración de `window` al inicio del script que causaba que el reloj no se iniciara (mostraba `00:00:00`). Ahora el reloj se inicia de forma independiente y se accede a las funciones mediante `window.xxx`.
 - No se han registrado errores de compilación.
