@@ -20,4 +20,6 @@ Ejecutá `iniciar_agenda.bat` en Windows para iniciar el servidor local y abrir 
 Instalá Python 3.12 o posterior, instalá `agenda-escritorio\requirements.txt` y ejecutá `agenda-escritorio\ejecutar.bat`. Las instrucciones de empaquetado están en [agenda-escritorio/README.md](agenda-escritorio/README.md).
 
 Los datos de ambas versiones se almacenan por separado. La transferencia entre ellas se realiza mediante copias JSON.
+
+Para conocer el inicio diario y el guardado de cada versión, consultá la [guía de uso](DOCUMENTACION/6-GUIA-DE-USO.md).
 # agenda-freelance-call

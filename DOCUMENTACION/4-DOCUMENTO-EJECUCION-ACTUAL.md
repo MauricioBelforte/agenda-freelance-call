@@ -58,6 +58,12 @@ El servidor PowerShell (`backup_server.ps1`) levanta un servidor en `http://loca
 - Crea backups automáticos en `data/backups/`
 - Sincroniza datos entre localStorage y archivos JSON
 
+## Uso diario de ambas versiones
+- La guía [6-GUIA-DE-USO.md](6-GUIA-DE-USO.md) explica cómo iniciar cada versión y dónde quedan sus datos.
+- Web: `iniciar_agenda.bat` inicia el servidor una vez por sesión de Windows y abre Chrome. Si se instala el inicio automático, el servidor se inicia al iniciar sesión. Cada cambio se guarda primero en `localStorage`; el respaldo JSON requiere que el servidor esté disponible.
+- Escritorio: `AgendaFreelance.exe` se abre directamente, sin servidor ni script diario. Guarda las fichas en `data/AAAA-MM-DD.json` junto al ejecutable y tarifas en `data/tarifas.json`.
+- Los datos web y de escritorio son independientes; se trasladan mediante importación/exportación JSON.
+
 ## Logs de Ejecución Recientes
 - **2026-12-31 (tarifas y responsive)**: suites web 18/18 y escritorio 21/21; flujo UI web aislado recalculó \$2.00 diario y mensual al cambiar Audio a \$0.20; tabla sin desbordamiento entre 360 y 1280 px. La build preliminar de 10.913.573 bytes fue reemplazada por la build publicada en la Release `v1.1.0`, detallada abajo.
 - **2026-12-31**: Se completó la edición/numeración de llamadas, la presentación Argentina/Nueva York, el autoguardado web con cola de reintentos y la aplicación paralela Tkinter. Se corrigió la lectura JSON del servidor para Windows PowerShell 5.1; suite web 15/15, suite escritorio 12/12, endpoints válidos y recuperación temporal desde backup verificados. La ficha `2026-08-14.json` permanece ilegible y sin backup válido; no se modificó.

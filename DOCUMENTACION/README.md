@@ -11,6 +11,7 @@ Esta carpeta contiene la documentación oficial del proyecto siguiendo la estruc
   - `3-DOCUMENTO-TAREAS-ACTUAL.md` (Checklist de tareas globales con estado actual)
   - `4-DOCUMENTO-EJECUCION-ACTUAL.md` (Código de ejecución vigente)
   - `5-BUGS.MD` (Backlog priorizado de bugs y mejoras pendientes)
+  - `6-GUIA-DE-USO.md` (Inicio diario, guardado y transferencia entre las dos versiones)
    - `01-Calculadora-Freelance/` (Componente de registro y cálculo freelance)
      - `plan-inicial/` (Documentación conceptual y diseño inicial - **NO MODIFICAR**)
        - `01-Requerimientos.md`

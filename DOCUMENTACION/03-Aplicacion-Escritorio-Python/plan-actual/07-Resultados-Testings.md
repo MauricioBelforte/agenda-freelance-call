@@ -45,3 +45,11 @@ No se completó el ingreso interactivo en los campos de Tkinter mediante la auto
 - La captura inicial mostró las filas 1–12, la barra vertical y el resumen de 60 llamadas.
 - Al arrastrar la barra vertical al extremo inferior quedaron visibles las filas 49–60, incluida la llamada 60; el resumen y el estado de ficha cargada permanecieron visibles.
 - Se cerró la aplicación, se verificaron las 60 llamadas guardadas en el directorio aislado y se eliminaron ese directorio y la copia de prueba. No se alteraron datos reales.
+
+## Regeneración local del ejecutable y prueba de inicio (2026-12-31)
+- `python -m unittest discover -s tests -v`: 22/22 pruebas aprobadas.
+- `python -m compileall -q app.py almacenamiento.py calculos.py tests`: correcto.
+- `crear_ejecutable.bat` completó PyInstaller 6.22.3 con Python 3.12.10.
+- `dist/AgendaFreelance.exe`: 10.915.058 bytes; SHA-256 `2BA45D9187DB7A5E378E89168CECCF21B75DD4B74E1BD581A53141F4F96FA70`.
+- Una copia aislada del ejecutable inició. El cierre automatizado por ventana no se pudo confirmar; se finalizó el proceso exacto de prueba y se eliminó su directorio temporal. No se tocaron datos del cliente.
+- El cambio CSS del selector mensual solo afecta a la web; el código Python no cambió. Esta build local no reemplaza el asset público de la Release `v1.1.0`.

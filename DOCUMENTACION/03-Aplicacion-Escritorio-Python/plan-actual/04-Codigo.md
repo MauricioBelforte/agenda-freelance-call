@@ -24,6 +24,7 @@ Prototipo funcional implementado como producto independiente de la web. Guarda u
 - Release anterior `v1.0.0`: [Agenda Freelance para Windows](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.0.0).
 - El ejecutable no contiene la carpeta `data`; las fichas JSON se crean junto al `.exe` y deben copiarse aparte al migrar de PC.
 - Build final: `dist/AgendaFreelance-actualizada.exe`, publicada en GitHub como `AgendaFreelance.exe`. Se generó sin reemplazar el `AgendaFreelance.exe` que permanecía abierto ni incluir datos sintéticos.
+- Build local regenerada el 2026-12-31 desde el mismo código Python: `dist/AgendaFreelance.exe`, 10.915.058 bytes, SHA-256 `2BA45D9187DB7A5E378E89168CECCF21B75DD4B74E1BD581A53141F4F96FA70`. La corrección reciente del selector mensual es exclusiva de CSS web y no modifica la app de escritorio; la Release pública `v1.1.0` no fue reemplazada.
 
 ## Ajustes de ventana y tabla
 - `app.py`, `AgendaApp.__init__`: calcula geometría inicial y tamaño mínimo sin superar la resolución de pantalla.

@@ -98,3 +98,10 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Generar una build local actualizada sin sobrescribir la instancia en uso
 - [x] Confirmar manualmente que el scroll alcanza la última llamada en la aplicación de escritorio con 60 registros sintéticos
 - [x] Corregir el contraste del desplegable de meses de la calculadora mensual web
+
+## Fase 14: Guía diaria y persistencia
+- [x] Revisar si existe una guía de uso conjunto para la web y el escritorio
+- [x] Verificar en el código el guardado web local, su sincronización con el servidor y el guardado directo del escritorio
+- [x] Documentar cuándo iniciar el servidor web y que el ejecutable de escritorio no requiere un script diario
+- [x] Regenerar y probar el ejecutable de Windows en una carpeta aislada
+- [x] Publicar en el repositorio la guía y las actualizaciones documentales
