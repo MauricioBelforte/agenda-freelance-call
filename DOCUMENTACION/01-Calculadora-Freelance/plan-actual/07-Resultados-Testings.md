@@ -57,3 +57,35 @@
 - Antes del ajuste, las opciones heredaban texto claro (`rgb(245, 245, 245)`) sobre fondo transparente, que podía mostrarse claro según el tema del sistema.
 - `css/app.css` ahora asigna a las opciones fondo `rgb(27, 23, 38)` y conserva texto `rgb(245, 245, 245)`.
 - En Chrome se comprobaron las 13 opciones: contraste calculado de **16.09:1**, superior al mínimo de 4.5:1. No se modificaron llamadas ni otros datos de la aplicación.
+
+## Ajuste tipográfico y contraste del selector manual (2026-12-31)
+- La escala base de escritorio se redujo de 125% a 115%; hasta 480 px, de 112.5% a 105%.
+- En Chrome se midieron los viewports 320, 360, 480, 600, 768, 1024, 1280 y 1920 px. La raíz computada fue 16.8 px en móvil y 18.4 px en los demás tamaños probados.
+- El ancho del documento se mantuvo dentro del viewport en los ocho tamaños, y no se observó desbordamiento en las áreas de controles, formularios, encabezados, resúmenes y actividades revisadas.
+- Las tres opciones de tipo manual reportaron fondo computado `rgb(27, 23, 38)` y texto `rgb(245, 245, 245)`, consistente con el tema oscuro y contraste 16.09:1.
+- La validación automatizada solo consultó estilos y dimensiones; no ejecutó acciones para agregar, editar ni eliminar registros.
+
+## Validación de edición de llamadas con segundos (2026-12-31)
+- Se corrigió la comparación que antes ignoraba los segundos y rechazaba dos horarios distintos ubicados dentro del mismo minuto.
+- `tests.html` verifica que `10:15:05` y `10:15:45` se acepten como distintos, y que `10:15` y `10:15:00` se rechacen como iguales.
+- `tests.html`: 20/20 pruebas aprobadas, incluidas ambas condiciones.
+- `agenda-escritorio`: 24/24 pruebas aprobadas; `compileall` completado correctamente.
+
+## Encabezado y controles responsive (2026-12-31)
+- En Chrome se midieron 17 viewports: 320, 360, 390, 480, 540, 600, 668, 768, 900, 1024, 1050, 1150, 1200, 1279, 1280, 1281 y 1440 px.
+- En todos los tamaños probados, los textos de las modalidades quedaron dentro de sus botones, los controles se mantuvieron dentro de la tarjeta y el ancho del documento no superó el viewport.
+- Hasta 1279 px, Audio y Video se muestran en dos columnas, Assignment en una fila completa y el botón Iniciar/Finalizar ocupa el ancho disponible. A 320 px se usa una sola columna para conservar etiquetas legibles.
+- Hasta 1050 px, el reloj permanece a la derecha y el selector de fecha queda en una fila inferior; no se detectaron solapamientos.
+- La captura visual a 668 px confirmó la jerarquía y distribución de los controles; a 320 px los elementos permanecen contenidos en el panel.
+- La página fue recargada para aplicar el CSS y no se ejecutaron acciones de alta, edición ni eliminación de datos.
+
+## Etiqueta horaria de Estados Unidos (2026-12-31)
+- La tabla web muestra `EE. UU.:` seguido de la hora y la abreviatura de zona; ya no antepone `Nueva York:`.
+- El formateador devolvió `10:00:00 EST` para las 12:00 de Argentina el 15/01/2026 y `11:00:00 EDT` para las 12:00 del 15/07/2026. La abreviatura continúa cambiando según la fecha.
+- La etiqueta del reloj de escritorio también fue cambiada a `EE. UU.:`; `zoneinfo` conserva la abreviatura EST/EDT.
+- No se agregaron, editaron ni eliminaron registros durante la verificación.
+
+## Etiquetas breves del selector manual web (2026-12-31)
+- `index.html` muestra «Audio», «Video» y «Assignment» en el campo Tipo, sin alterar los valores `audio`, `video` y `assignment`.
+- Verificación en navegador: las tres etiquetas aparecen directamente en el selector y ninguna incluye el prefijo «Llamada».
+- No se modificaron registros.

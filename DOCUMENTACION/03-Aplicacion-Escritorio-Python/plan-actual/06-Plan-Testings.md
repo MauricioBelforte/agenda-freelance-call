@@ -4,6 +4,7 @@
 - Minutos de llamada con y sin segundos, cruces horarios y duración inválida.
 - Superposición de turnos en los bordes y llamadas que cruzan medianoche.
 - Conversión Argentina/Nueva York en invierno, verano y cambio de fecha.
+- Verificar que la etiqueta horaria identifique EE. UU. con EST/EDT y no muestre el nombre de una ciudad.
 - Totales diarios/mensuales y redondeo monetario.
 
 ## Integración y errores
@@ -12,6 +13,9 @@
 - JSON corrupto o esquema inválido se informa sin reemplazar datos existentes.
 - Importar/exportar conserva llamadas, turnos, comentarios e identificadores.
 - Cada cambio invoca el guardado automáticamente sin botón manual.
+- Editar o agregar una llamada con horarios distintos dentro del mismo minuto debe permitirse; horas exactamente iguales deben rechazarse con un mensaje claro.
+
+Resultado de esta validación: 24/24 pruebas unitarias aprobadas el 2026-12-31.
 - Al cerrar con la X, se intenta guardar el día actual antes de destruir la ventana.
 - Si falla ese guardado final, la ventana permanece abierta y permite reintentar.
 - Guardar/cargar tarifas desde `data/tarifas.json`; aceptar cero y rechazar negativos, infinitos y valores no numéricos.

@@ -3,7 +3,8 @@
 ## Mejora: edición, zona horaria y autoguardado
 - [x] Numerar llamadas independientemente de su ID persistente
 - [x] Editar hora de inicio, hora de fin y comentario de una llamada existente
-- [x] Mostrar inicio y fin en hora argentina y de Nueva York (EST/EDT)
+- [x] Permitir editar y guardar llamadas con segundos distintos dentro del mismo minuto; rechazar solo horas exactamente iguales
+- [x] Mostrar inicio y fin en hora argentina y de Estados Unidos (EST/EDT), sin nombre de ciudad
 - [x] Capturar horarios en referencia argentina, incluyendo turnos manuales
 - [x] Mostrar el resultado real del guardado local y del respaldo del servidor
 - [x] Validar las pruebas nuevas y documentar sus resultados
@@ -36,8 +37,20 @@ Este checklist es específico del componente y detalla el avance detallado de la
 - [x] Registrar resultados en `07-Resultados-Testings.md`
 
 ## Legibilidad en escritorio y móvil
-- [x] Aumentar la tipografía general y reducir los márgenes laterales de la web en escritorio
+- [x] Ajustar la tipografía general en escritorio y móvil tras la revisión visual para evitar que los elementos se vean demasiado grandes
 - [x] Evitar desbordamiento horizontal y solapamientos en tarjetas de actividad, controles y resúmenes móviles
 - [x] Mantener las actividades a ancho completo y las herramientas de datos al final de la página
 - [x] Revisar el layout en viewports de 320 a 1920 px
 - [x] Asegurar contraste alto entre el fondo y el texto de las opciones del selector mensual desplegado
+- [x] Aplicar fondo oscuro y texto claro al desplegable de tipo de actividad manual
+
+## Controles de llamada y encabezado responsive
+- [x] Reducir el tamaño de fuente y el padding de los botones de llamada
+- [x] Distribuir Audio y Video en dos columnas y Assignment en una fila completa hasta 1279 px
+- [x] Mantener el botón Iniciar/Finalizar a ancho completo y dentro de su tarjeta en pantallas pequeñas
+- [x] Alinear el reloj a la derecha y bajar el selector de fecha hasta 1050 px
+- [x] Verificar los controles y el encabezado entre 320 y 1440 px
+
+## Etiquetas del selector manual
+- [x] Mostrar Audio, Video y Assignment sin el prefijo «Llamada» en el formulario web
+- [x] Conservar los valores internos y comprobar las opciones visibles del selector

@@ -2,9 +2,9 @@
 
 ## 3. Pruebas de mejoras de registro
 - **Test E1 — Edición**: Editar inicio, fin y comentario conserva ID y tipo, recalcula duración/subtotal y actualiza el resumen diario y mensual.
-- **Test E2 — Validación de edición**: Rechazar horas iguales sin modificar ni borrar el registro original; Cancelar descarta cambios.
+- **Test E2 — Validación de edición**: Rechazar solo horas exactamente iguales sin modificar ni borrar el registro original; permitir segundos distintos dentro del mismo minuto; Cancelar descarta cambios.
 - **Test E3 — Numeración**: Las llamadas aparecen numeradas en el orden visible y la numeración se recalcula al agregar o eliminar.
-- **Test E4 — Conversión horaria**: Para fechas tanto de EST como de EDT, el horario de Nueva York corresponde al instante de una hora Argentina y puede cambiar la fecha.
+- **Test E4 — Conversión horaria**: Para fechas tanto de EST como de EDT, la hora de Estados Unidos corresponde al instante de una hora Argentina, muestra la abreviatura correcta y puede cambiar la fecha.
 - **Test E5 — Turno manual**: Los valores ingresados en el formulario se persisten como horas de Argentina y se comparan con llamadas en la misma referencia.
 - **Test E6 — Autoguardado**: Cada alta y edición persiste de inmediato en `localStorage`, envía `/api/save-day` con `keepalive` y comprueba la confirmación del servidor.
 - **Test E7 — Falla de respaldo**: Si la API no responde o devuelve error, el dato queda en `localStorage` y la interfaz indica que falta el respaldo remoto sin afirmar éxito completo.
@@ -23,6 +23,16 @@ Este plan detalla los escenarios de prueba unitaria y de integración diseñados
 - **Test E12 — Legibilidad ampliada**: En 320, 360, 480, 600, 768, 1024, 1280 y 1920 px comprobar que el documento no exceda el viewport, que controles y resúmenes no se solapen y que las actividades mantengan una presentación legible.
 - **Test E13 — Escritorio ancho**: Confirmar que la escala tipográfica y los márgenes reducidos aprovechan el ancho de Chrome sin alterar la disposición responsive.
 - **Test E14 — Contraste del selector mensual**: Verificar las 13 opciones de `#monthly-picker` en Chrome; fondo oscuro y texto legible, con contraste mínimo de 4.5:1.
+- **Test E15 — Escala tipográfica revisada**: En 320, 360, 480, 600, 768, 1024, 1280 y 1920 px verificar que la base sea 105% hasta 480 px y 115% por encima, y que el ancho del documento no exceda el viewport.
+- **Test E16 — Selector de tipo**: Verificar que las opciones de `.input-group select` tengan fondo oscuro del tema y texto claro al desplegarse.
+- **Test E17 — Edición menor a un minuto**: Aceptar inicio `10:15:05` y fin `10:15:45` aunque ambos pertenezcan al minuto 10:15.
+- **Test E18 — Horario exactamente igual**: Rechazar `10:15` y `10:15:00` como el mismo instante.
+- **Test E19 — Controles responsive de llamada**: En 320, 360, 390, 480, 540, 600, 668, 768, 900, 1024, 1050, 1150, 1279 y 1280 px, comprobar que Audio y Video no se corten, Assignment ocupe su fila, el botón principal quede dentro del panel y no haya desbordamiento horizontal.
+- **Test E20 — Encabezado responsive**: En 320, 390, 480, 600, 668, 768, 900, 1024 y 1050 px, comprobar que el reloj permanezca a la derecha y el selector de fecha quede debajo sin solaparse con el reloj.
+- **Test E21 — Etiqueta horaria de llamadas**: Comprobar que la tabla indique `EE. UU.` y la abreviatura EST o EDT según la fecha, sin mostrar el nombre de la ciudad.
+- **Test E22 — Etiquetas breves del selector manual**: En la web, comprobar que Tipo muestre Audio, Video y Assignment sin el prefijo «Llamada» y que las opciones conserven los valores `audio`, `video` y `assignment`.
+
+Resultados de E17 y E18: aprobados en `tests.html` (20/20 pruebas totales, 2026-12-31).
 
 ## 1. Escenarios de Pruebas Unitarias (`js/calculadora.js`)
 

@@ -17,7 +17,7 @@ Tkinter (presentación)
 - Cargar las tarifas al iniciar, pasarlas a los cálculos diarios y mensuales, y volver a renderizar al guardar cambios desde la ventana de configuración.
 
 ## Interfaz y zonas horarias
-La ventana presenta la fecha seleccionada, formulario de llamada/turno, lista numerada de llamadas, acciones para editar/borrar, totales y estado del último guardado. Los horarios se almacenan como hora argentina; `zoneinfo`/`tzdata` calcula el equivalente de Nueva York.
+La ventana presenta la fecha seleccionada, formulario de llamada/turno, lista numerada de llamadas, acciones para editar/borrar, totales y estado del último guardado. Los horarios se almacenan como hora argentina; `zoneinfo`/`tzdata` calcula la hora de Estados Unidos con abreviatura EST/EDT, sin mostrar el nombre de la ciudad.
 - El botón de configuración junto al registro en tiempo real edita Audio y Video/Assignment; un cambio no altera la tarifa horaria de turnos.
 
 ## Distribución

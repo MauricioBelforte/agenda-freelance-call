@@ -7,7 +7,7 @@ Agregar una alternativa Windows autónoma para el cliente actual, conservando fu
 - Alta manual y en tiempo real de llamadas, turnos por hora y comentarios.
 - Edición de hora de inicio, hora de fin y comentario; eliminación y numeración de llamadas.
 - Cálculos diarios y mensuales conforme a las reglas de negocio web.
-- Entradas horarias en Argentina y presentación equivalente de Nueva York con EST/EDT.
+- Entradas horarias en Argentina y presentación equivalente de Estados Unidos con EST/EDT, sin mostrar el nombre de una ciudad.
 - Guardado automático local por cada modificación y un último guardado al cerrar la ventana; si falla, no cerrar para permitir reintentar.
 - Importación/exportación JSON como transferencia manual entre productos.
 - Configurar las tarifas por minuto de Audio y Video/Assignment, persistirlas localmente y actualizar los resúmenes diarios y mensuales; Assignment comparte la tarifa de Video.

@@ -13,6 +13,9 @@ Este archivo centraliza las mejoras reportadas y su estado. Las especificaciones
 - [x] Corregir el contraste del fondo de las opciones del desplegable mensual en la versión web.
 - [x] Confirmar con 60 registros sintéticos que el scroll de escritorio alcanza la última llamada y conserva visible el resumen.
 - [x] Hacer compatible la lectura de fichas JSON con Windows PowerShell 5.1 y dar errores explícitos al fallar la recuperación.
+- [x] Corregir el diseño responsive de los controles de llamada: etiquetas compactas sin cortes, Assignment y acción principal en filas propias, y reloj/fecha acomodados en el encabezado.
+- [x] Reemplazar el nombre de la ciudad en la hora de llamadas por `EE. UU.` y mostrar la abreviatura EST/EDT correspondiente.
+- [x] Simplificar el selector Tipo de actividades manuales web a Audio, Video y Assignment, sin alterar los valores internos.
 
 ## Pendientes
 - [ ] Recuperar `data/exports/2026-08-14.json`: el archivo no se puede leer desde OneDrive y no se encontró un backup JSON válido. Restaurar desde el historial de versiones de OneDrive o una copia externa; no sobrescribir el original sin verificarla.

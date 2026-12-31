@@ -9,7 +9,9 @@ Prototipo funcional implementado como producto independiente de la web. Guarda u
 - `almacenamiento.py`: validación, importación/exportación y persistencia diaria atómica.
 - `almacenamiento.py`: también valida, carga, guarda y transfiere `data/tarifas.json`.
 - `app.py`: agrega el botón de tarifas y recalcula la vista diaria y mensual con la configuración vigente.
+- `app.py`: etiqueta el reloj de Estados Unidos como `EE. UU.: HH:MM:SS EST/EDT`, sin nombre de ciudad.
 - `tests/`: suite unitaria para cálculos, persistencia diaria, configuración, compatibilidad de backups y manejo de errores.
+- `calculos.py`: valida que las horas de llamadas sean distintas a nivel de segundo, sin impedir duraciones positivas menores a un minuto.
 - `requirements.txt`: dependencia `tzdata`.
 - `ejecutar.bat`, `crear_ejecutable.bat`: inicio local y empaquetado con PyInstaller.
 - `dist/AgendaFreelance.exe`: artefacto de build local; se genera y valida, no se mantiene como fuente versionada.

@@ -12,8 +12,9 @@ El freelance necesita una herramienta confiable para registrar sus horas y llama
 
 ## 3. Alcance
 - Registro de llamadas: Hora inicio, hora fin, tipo (audio/video/assignment), comentario; edición de inicio, fin y comentario.
+- En el formulario manual, el selector Tipo muestra etiquetas breves (Audio, Video y Assignment) sin el prefijo «Llamada»; los valores internos se conservan.
 - Registro de turnos: Hora inicio y hora fin ingresadas en horario argentino.
-- Numeración de llamadas en la tabla diaria y presentación de cada inicio/fin tanto en hora argentina como en hora de Nueva York.
+- Numeración de llamadas en la tabla diaria y presentación de cada inicio/fin tanto en hora argentina como en hora de Estados Unidos con abreviatura EST/EDT, sin mostrar el nombre de una ciudad.
 - Navegación diaria mediante selector de fecha.
 - Persistencia automática en `localStorage` y sincronización con el servidor local de respaldo, con estado visible.
 - Herramientas de copia de seguridad (Exportación/Importación en JSON).
@@ -26,3 +27,7 @@ El freelance necesita una herramienta confiable para registrar sus horas y llama
 - Debe soportar el redondeo hacia abajo para segundos finales de llamadas, excepto para los segundos iniciales del minuto de inicio, los cuales se consideran cobrados por entero.
 - Los datos horarios existentes y nuevos se interpretan como hora de Argentina; la conversión a Estados Unidos contempla EST/EDT.
 - Se mantiene la aplicación web y el respaldo en archivos mientras cumplan las necesidades de persistencia; una aplicación Windows nativa queda como alternativa a revaluar con evidencia de fallos.
+
+## 5. Presentación adaptable de controles
+- En viewports de hasta 1279 px, las modalidades de llamada deben distribuirse en una grilla compacta de dos columnas; Assignment ocupa una fila completa y el botón Iniciar/Finalizar ocupa todo el ancho disponible.
+- Los textos de los controles no deben quebrarse ni desbordar su tarjeta. En viewports de hasta 1050 px, el reloj permanece a la derecha del encabezado y el selector de fecha pasa a una fila inferior.

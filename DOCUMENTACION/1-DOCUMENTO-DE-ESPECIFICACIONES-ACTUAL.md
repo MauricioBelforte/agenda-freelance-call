@@ -67,7 +67,7 @@ Para llamadas independientes cobradas por minuto:
    - Mostrar las llamadas numeradas en la tabla diaria; las acciones de editar y eliminar deben conservarse.
 9. **Zona horaria de carga y visualización**:
    - Las horas ingresadas manualmente para turnos se interpretan como hora de Argentina.
-   - Mostrar en cada llamada la hora de Argentina y su equivalente de Estados Unidos (zona `America/New_York`, contemplando EST/EDT).
+   - Mostrar en cada llamada la hora de Argentina y su equivalente de Estados Unidos (zona `America/New_York`, contemplando EST/EDT) sin mostrar el nombre de una ciudad.
    - Las horas persistidas se normalizan a hora argentina para que cálculos, turnos y llamadas compartan la misma referencia.
 10. **Configuración de tarifas**:
    - Permitir cambiar la tarifa por minuto de Audio y de Video/Assignment desde ambas aplicaciones.
@@ -78,6 +78,9 @@ Para llamadas independientes cobradas por minuto:
 ## Presentación adaptable
 - La versión web debe ampliar la tipografía general y aprovechar el ancho disponible en escritorio, con márgenes laterales reducidos.
 - Las actividades del día deben ocupar el ancho completo; en pantallas pequeñas se presentan como tarjetas con campos legibles, acciones accesibles y sin desbordamiento horizontal.
+- En el formulario web de actividades manuales, el selector Tipo muestra las etiquetas breves Audio, Video y Assignment, sin el prefijo «Llamada».
+- Los controles de llamada se deben compactar en pantallas de hasta 1279 px: Audio/Video en dos columnas, Assignment en una fila propia y la acción principal a ancho completo; sin texto recortado ni desbordes.
+- En pantallas de hasta 1050 px, el reloj debe permanecer a la derecha del encabezado y el selector de fecha debe pasar a una fila inferior.
 - La aplicación de escritorio debe calcular su tamaño inicial según la resolución, mantener visibles el resumen y el estado de guardado, y permitir recorrer tablas con muchas llamadas mediante scroll.
 
 ## Decisiones de plataforma

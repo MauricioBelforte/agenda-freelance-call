@@ -25,6 +25,10 @@
 ## Cobertura automatizada
 La suite actual de 14 pruebas cubre cálculos de llamadas y turnos, límites/solapamientos, conversión EST/EDT y cambio de fecha, persistencia atómica, corrupción de JSON, importación/exportación y conservación del archivo previo ante fallo de reemplazo. También verifica el guardado final al cerrar la ventana y que esta permanezca abierta si el guardado falla.
 
+## Etiqueta horaria de Estados Unidos (2026-12-31)
+- `app.py` presenta el reloj como `EE. UU.: HH:MM:SS EST/EDT`, sin el prefijo `Nueva York:`.
+- La suite Python mantiene la validación de EST en invierno y EDT en verano: 24/24 pruebas aprobadas; `compileall` correcto.
+
 ## Limitación pendiente
 No se completó el ingreso interactivo en los campos de Tkinter mediante la automatización disponible. No se sortearon las restricciones de interacción nativa; la validación manual integral de altas/ediciones y la carpeta definitiva de datos quedan para la sesión con el cliente.
 
@@ -53,3 +57,8 @@ No se completó el ingreso interactivo en los campos de Tkinter mediante la auto
 - `dist/AgendaFreelance.exe`: 10.915.058 bytes; SHA-256 `2BA45D9187DB7A5E378E89168CECCF21B75DD4B74E1BD581A53141F4F96FA70`.
 - Una copia aislada del ejecutable inició. El cierre automatizado por ventana no se pudo confirmar; se finalizó el proceso exacto de prueba y se eliminó su directorio temporal. No se tocaron datos del cliente.
 - El cambio CSS del selector mensual solo afecta a la web; el código Python no cambió. Esta build local no reemplaza el asset público de la Release `v1.1.0`.
+
+## Validación de igualdad exacta de horas (2026-12-31)
+- `calculos.validar_intervalo_llamada` y sus pruebas se actualizaron para permitir segundos distintos dentro del mismo minuto y rechazar solo instantes iguales.
+- `python -m unittest discover -s tests -v`: 24/24 pruebas aprobadas.
+- `python -m compileall -q app.py almacenamiento.py calculos.py tests`: correcto.

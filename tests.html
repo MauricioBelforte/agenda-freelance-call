@@ -141,6 +141,24 @@
           if (res !== 4) throw new Error(`Esperado 4, obtenido ${res}`);
         }
       },
+      {
+        name: "Test A6: Aceptar horarios distintos dentro del mismo minuto",
+        desc: "10:15:05 y 10:15:45 son horarios diferentes aunque no generen minutos cobrados.",
+        run: () => {
+          if (window.horasLlamadaIguales("10:15:05", "10:15:45")) {
+            throw new Error("Se consideraron iguales dos horarios con segundos distintos.");
+          }
+        }
+      },
+      {
+        name: "Test A7: Rechazar únicamente horarios exactamente iguales",
+        desc: "10:15 y 10:15:00 representan el mismo instante de reloj.",
+        run: () => {
+          if (!window.horasLlamadaIguales("10:15", "10:15:00")) {
+            throw new Error("No se detectaron horarios exactamente iguales.");
+          }
+        }
+      },
 
       // --- ESCENARIO B: INTERSECCIÓN CON TURNOS POR HORA ---
       {

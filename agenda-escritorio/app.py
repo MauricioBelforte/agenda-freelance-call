@@ -223,7 +223,7 @@ class AgendaApp(tk.Tk):
         ahora = calculos.ahora_argentina()
         nueva_york = ahora.astimezone(calculos.NUEVA_YORK)
         self.reloj_arg_var.set(f"Argentina: {ahora:%H:%M:%S}")
-        self.reloj_usa_var.set(f"Nueva York: {nueva_york:%H:%M:%S %Z}")
+        self.reloj_usa_var.set(f"EE. UU.: {nueva_york:%H:%M:%S %Z}")
         self.after(1000, self._actualizar_relojes)
 
     def _cargar_dia(self) -> bool:
@@ -350,8 +350,7 @@ class AgendaApp(tk.Tk):
         try:
             inicio = calculos.normalizar_hora(self.inicio_llamada.get())
             fin = calculos.normalizar_hora(self.fin_llamada.get())
-            if calculos.minutos_reloj(inicio) == calculos.minutos_reloj(fin):
-                raise ValueError("La hora de inicio y fin deben ser diferentes.")
+            calculos.validar_intervalo_llamada(inicio, fin)
         except ValueError as error:
             self._mostrar_error(str(error))
             return
@@ -456,8 +455,7 @@ class AgendaApp(tk.Tk):
             try:
                 inicio = calculos.normalizar_hora(inicio_var.get())
                 fin = calculos.normalizar_hora(fin_var.get())
-                if calculos.minutos_reloj(inicio) == calculos.minutos_reloj(fin):
-                    raise ValueError("La hora de inicio y fin deben ser diferentes.")
+                calculos.validar_intervalo_llamada(inicio, fin)
             except ValueError as error:
                 messagebox.showerror("Edición inválida", str(error), parent=dialogo)
                 return

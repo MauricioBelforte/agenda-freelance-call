@@ -114,6 +114,10 @@ function calcularSegundosReales(inicio, fin) {
   return diff;
 }
 
+function horasLlamadaIguales(inicio, fin) {
+  return calcularSegundosReales(inicio, fin) === 0;
+}
+
 /**
  * Formatea segundos reales en formato legible "MMm SSs" o "HHh MMm SSs".
  * @param {number} segundos - Segundos totales
@@ -207,5 +211,6 @@ window.minutosATiempo = minutosATiempo;
 window.calcularMinutosLlamada = calcularMinutosLlamada;
 window.calcularMinutosFreelance = calcularMinutosFreelance;
 window.calcularSegundosReales = calcularSegundosReales;
+window.horasLlamadaIguales = horasLlamadaIguales;
 window.formatearDuracion = formatearDuracion;
 window.calcularTotalesDia = calcularTotalesDia;

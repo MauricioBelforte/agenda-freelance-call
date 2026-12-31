@@ -7,12 +7,20 @@ from calculos import (
     calcular_segundos_reales,
     calcular_totales_dia,
     formatear_hora_nueva_york,
+    validar_intervalo_llamada,
 )
 
 
 class CalculosTests(unittest.TestCase):
     def test_minutos_cobrados_descartan_segundos_finales(self):
         self.assertEqual(calcular_minutos_cobrados("10:23:58", "10:26:56"), 3)
+
+    def test_intervalo_de_llamada_acepta_segundos_distintos_en_el_mismo_minuto(self):
+        self.assertIsNone(validar_intervalo_llamada("10:15:05", "10:15:45"))
+
+    def test_intervalo_de_llamada_rechaza_horas_exactamente_iguales(self):
+        with self.assertRaisesRegex(ValueError, "exactamente iguales"):
+            validar_intervalo_llamada("10:15", "10:15:00")
 
     def test_llamada_cruza_medianoche(self):
         self.assertEqual(calcular_minutos_cobrados("23:58:30", "00:02:15"), 4)

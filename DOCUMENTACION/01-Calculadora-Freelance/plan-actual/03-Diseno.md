@@ -2,9 +2,10 @@
 
 ## Edición, numeración y presentación horaria
 - El ID estable identifica la llamada durante la edición; el número visible es únicamente la posición de la llamada ordenada en el día.
-- La acción Editar cambia inline los valores de inicio, fin y comentario; Guardar valida y persiste, y Cancelar descarta el borrador. Se mantienen las acciones y cálculos actuales.
-- Las horas siguen almacenadas como `HH:MM[:SS]` en hora argentina. La tabla muestra tanto Argentina como Nueva York, incluyendo el posible cambio de fecha en Estados Unidos.
+- La acción Editar cambia inline los valores de inicio, fin y comentario; Guardar valida y persiste, y Cancelar descarta el borrador. Solo se rechaza que inicio y fin sean exactamente iguales; horarios con segundos distintos dentro del mismo minuto son válidos aunque cobren cero minutos.
+- Las horas siguen almacenadas como `HH:MM[:SS]` en hora argentina. La tabla muestra la hora de Argentina y la de Estados Unidos con la abreviatura EST/EDT, sin nombrar la ciudad, incluyendo el posible cambio de fecha.
 - Los formularios manuales especifican explícitamente que sus horas corresponden a Argentina.
+- El selector Tipo de la llamada manual presenta las opciones «Audio», «Video» y «Assignment»; sus valores internos (`audio`, `video`, `assignment`) no cambian.
 - Los días con cambios aún no respaldados se marcan en localStorage y se reenvían al iniciar o navegar; mientras sigan pendientes, la interfaz nunca los reemplaza con la copia remota.
 
 ## Configuración de tarifas y tabla responsive
@@ -12,7 +13,7 @@
 - `db.js` valida los importes, permite cero y conserva la tarifa horaria existente. Al guardar, `app.js` actualiza las etiquetas y vuelve a renderizar el día y el resumen mensual con las tarifas vigentes.
 - Las tarifas se guardan en localStorage y se incluyen en importación/exportación JSON para mantener la configuración al transferir un backup.
 - La tabla de actividades ocupa el ancho completo; en pantallas de hasta 1200 px cada fila se presenta como una tarjeta etiquetada, con comentarios sin truncar y sin scroll horizontal.
-- Las opciones del selector mensual usan un fondo oscuro del tema y texto claro para conservar el contraste al desplegarse.
+- Las opciones de los selectores de tipo de actividad y mes usan fondo oscuro del tema y texto claro para conservar el contraste al desplegarse.
 
 ## Arquitectura de Componentes
 La calculadora de ingresos está estructurada en los siguientes módulos lógicos:
@@ -63,6 +64,8 @@ interface Llamada {
 ```
 
 ## Legibilidad y layout responsive
-- En escritorio la escala base es 125% y en viewports de hasta 480 px se ajusta a 112.5%; el contenedor principal aprovecha el ancho disponible con 10 px de margen lateral.
+- En escritorio la escala base es 115% y en viewports de hasta 480 px se ajusta a 105%, reducida tras la revisión visual; el contenedor principal aprovecha el ancho disponible con 10 px de margen lateral.
 - La sección de actividades ocupa todo el ancho y las herramientas de datos permanecen al final de la página.
 - Hasta 1200 px, las actividades se muestran como tarjetas con etiquetas; hasta 600 px cada tarjeta pasa a una columna con valores y acciones acomodados para evitar solapamientos.
+- En viewports de hasta 1279 px, el selector de modalidades usa dos columnas, Assignment ocupa una fila completa y el botón de llamada usa todo el ancho del panel; se redujeron el tamaño de fuente y el padding para evitar quiebres y desbordes.
+- En viewports de hasta 1050 px, el encabezado conserva el reloj a la derecha y pasa el selector de fecha a una segunda fila.

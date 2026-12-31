@@ -38,7 +38,7 @@
 }
 
 html {
-  font-size: 125%;
+  font-size: 115%;
   min-height: 100%;
   isolation: isolate;
   background-color: hsl(var(--bg-primary));
@@ -232,7 +232,7 @@ header {
 
 @media (max-width: 480px) {
   html {
-    font-size: 112.5%;
+    font-size: 105%;
   }
 
   .day-selector-card {
@@ -260,6 +260,95 @@ header {
     font-size: 0.8rem;
   }
 
+}
+
+@media (max-width: 1050px) {
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand clock"
+      "date date";
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.75rem;
+    padding: 1rem 16px;
+  }
+
+  .logo-section {
+    grid-area: brand;
+    min-width: 0;
+  }
+
+  .day-selector-card {
+    grid-area: date;
+    justify-self: end;
+  }
+
+  .realtime-clock-container {
+    grid-area: clock;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-section h1 {
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+
+  .logo-section p {
+    font-size: 0.68rem;
+  }
+
+  .realtime-clock {
+    font-size: 1.4rem;
+  }
+
+  .realtime-date {
+    font-size: 0.68rem;
+  }
+
+  .usa-clock-row {
+    max-width: 100%;
+    justify-content: flex-end;
+    gap: 0.25rem;
+  }
+
+  .usa-clock {
+    font-size: 0.9rem !important;
+  }
+
+  .usa-date {
+    font-size: 0.58rem !important;
+  }
+
+  .usa-label {
+    font-size: 0.5rem;
+    padding: 0.08rem 0.2rem;
+  }
+}
+
+@media (max-width: 400px) {
+  header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    column-gap: 0.5rem;
+    padding: 0.75rem 12px;
+  }
+
+  .realtime-clock-container {
+    width: 100%;
+  }
+
+  .day-selector-card {
+    max-width: 100%;
+  }
+
+  .day-selector-card input[type="date"] {
+    width: 0;
+  }
 }
 
 /* Contenedor Principal (Grid Layout) */
@@ -478,15 +567,15 @@ main {
   background: transparent;
   border: none;
   color: hsl(var(--text-secondary));
-  padding: 0.5rem 1.2rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 9px;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   cursor: pointer;
   transition: var(--transition-smooth);
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .mode-btn.active[data-type="audio"] {
@@ -508,15 +597,15 @@ main {
 }
 
 .live-action-btn {
-  padding: 0.8rem 1.8rem;
+  padding: 0.7rem 1.4rem;
   border-radius: 12px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   transition: var(--transition-smooth);
 }
 
@@ -567,6 +656,64 @@ main {
   .live-action-btn {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (max-width: 1279px) {
+  .live-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mode-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 0.15rem;
+    padding: 0.25rem;
+  }
+
+  .mode-btn {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    gap: 0.25rem;
+    padding: 0.4rem 0.15rem;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .mode-btn[data-type="assignment"] {
+    grid-column: 1 / -1;
+  }
+
+  .live-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .mode-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mode-btn {
+    padding: 0.4rem 0.1rem;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .mode-selector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mode-btn[data-type="assignment"] {
+    grid-column: auto;
   }
 }
 
@@ -641,6 +788,11 @@ main {
   font-size: 0.9rem;
   outline: none;
   transition: var(--transition-smooth);
+}
+
+.input-group select option {
+  background-color: hsl(var(--bg-secondary));
+  color: hsl(var(--text-primary));
 }
 
 .input-group input:focus, 

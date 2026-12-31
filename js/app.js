@@ -160,6 +160,11 @@ function formatearHoraArgentinaYUSA(fechaISO, horaArgentina) {
     hourCycle: 'h23'
   };
   const horaUSA = new Intl.DateTimeFormat('en-GB', opcionesHora).format(instante);
+  const zonaUSA = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    timeZoneName: 'short'
+  }).formatToParts(instante).find(parte => parte.type === 'timeZoneName');
+  if (!zonaUSA) throw new Error('No se pudo determinar la zona horaria de Estados Unidos.');
   const fechaUSAPartes = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/New_York',
     year: 'numeric',
@@ -170,7 +175,7 @@ function formatearHoraArgentinaYUSA(fechaISO, horaArgentina) {
   const fechaUSA = `${valores.year}-${valores.month}-${valores.day}`;
   const diasDiferencia = Math.round((Date.parse(`${fechaUSA}T00:00:00Z`) - Date.parse(`${fechaISO}T00:00:00Z`)) / 86400000);
   const sufijoFecha = diasDiferencia === 0 ? '' : diasDiferencia < 0 ? ' (día anterior)' : ' (día siguiente)';
-  return { argentina: horaArgentina, estadosUnidos: `${horaUSA}${sufijoFecha}` };
+  return { argentina: horaArgentina, estadosUnidos: `${horaUSA} ${zonaUSA.value}${sufijoFecha}` };
 }
 window.formatearHoraArgentinaYUSA = formatearHoraArgentinaYUSA;
 
@@ -483,11 +488,8 @@ async function agregarLlamadaManual(e) {
   if (inicio.split(':').length === 2) inicio += ':00';
   if (fin.split(':').length === 2) fin += ':00';
 
-  const mInicio = window.tiempoAMinutos(inicio);
-  const mFin = window.tiempoAMinutos(fin);
-
-  if (mInicio === mFin) {
-    mostrarToast('La hora de inicio y fin no pueden ser iguales', 'error');
+  if (window.horasLlamadaIguales(inicio, fin)) {
+    mostrarToast('La hora de inicio y fin no pueden ser exactamente iguales.', 'error');
     return;
   }
 
@@ -733,7 +735,7 @@ function crearCeldaHora(hora, esLlamada, etiqueta) {
     const equivalencia = formatearHoraArgentinaYUSA(fechaSeleccionada, hora);
     const valorUSA = document.createElement('small');
     valorUSA.className = 'call-time-secondary';
-    valorUSA.textContent = `Nueva York: ${equivalencia.estadosUnidos}`;
+    valorUSA.textContent = `EE. UU.: ${equivalencia.estadosUnidos}`;
     contenedor.appendChild(valorUSA);
   }
 
@@ -832,8 +834,8 @@ function normalizarHora(hora) {
 async function guardarEdicionLlamada(id, inicio, fin, comentario) {
   inicio = normalizarHora(inicio);
   fin = normalizarHora(fin);
-  if (!inicio || !fin || window.tiempoAMinutos(inicio) === window.tiempoAMinutos(fin)) {
-    mostrarToast('La hora de inicio y fin deben ser válidas y diferentes.', 'error');
+  if (!inicio || !fin || window.horasLlamadaIguales(inicio, fin)) {
+    mostrarToast('La hora de inicio y fin no pueden ser exactamente iguales.', 'error');
     return;
   }
 

@@ -105,3 +105,29 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Documentar cuándo iniciar el servidor web y que el ejecutable de escritorio no requiere un script diario
 - [x] Regenerar y probar el ejecutable de Windows en una carpeta aislada
 - [x] Publicar en el repositorio la guía y las actualizaciones documentales
+
+## Fase 15: Ajuste visual de tipografía y selector
+- [x] Reducir moderadamente la escala tipográfica en escritorio y móvil tras la revisión del usuario
+- [x] Corregir el fondo claro de las opciones del selector Tipo en actividades manuales
+- [x] Validar tamaños responsive y contraste de las opciones en Chrome
+
+## Fase 16: Validación precisa de horarios de llamadas
+- [x] Permitir guardar llamadas cuyos horarios difieren en segundos aunque compartan el mismo minuto
+- [x] Rechazar horarios de inicio y fin exactamente iguales con un mensaje preciso
+- [x] Ejecutar las suites web y escritorio y registrar sus resultados
+
+## Fase 17: Ajustes responsive del encabezado y los controles
+- [x] Mantener el reloj a la derecha y el selector de fecha en una fila inferior en pantallas de hasta 1050 px
+- [x] Compactar las opciones de llamadas en dos columnas y asignar una fila completa a Assignment hasta 1279 px
+- [x] Hacer que el botón principal ocupe el ancho disponible sin salir de su tarjeta
+- [x] Verificar el layout en Chrome entre 320 y 1440 px y documentar los resultados
+
+## Fase 18: Etiqueta horaria sin nombre de ciudad
+- [x] Mostrar las llamadas con la hora de EE. UU. y su abreviatura EST/EDT, sin el prefijo Nueva York
+- [x] Aplicar la misma etiqueta breve al reloj de la versión de escritorio
+- [x] Verificar conversiones en invierno/verano y ejecutar las suites web y Python
+
+## Fase 19: Etiquetas breves en el selector manual web
+- [x] Mostrar Audio, Video y Assignment sin el prefijo «Llamada»
+- [x] Conservar los valores internos de las categorías
+- [x] Verificar en el navegador las opciones visibles sin modificar registros

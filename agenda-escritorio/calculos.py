@@ -40,6 +40,11 @@ def calcular_segundos_reales(inicio: str, fin: str) -> int:
     return (segundos_fin - segundos_inicio) % 86400
 
 
+def validar_intervalo_llamada(inicio: str, fin: str) -> None:
+    if parsear_hora(inicio) == parsear_hora(fin):
+        raise ValueError("La hora de inicio y fin no pueden ser exactamente iguales.")
+
+
 def calcular_minutos_freelance(
     inicio: str,
     fin: str,

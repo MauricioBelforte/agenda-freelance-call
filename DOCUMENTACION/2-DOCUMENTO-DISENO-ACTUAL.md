@@ -18,7 +18,7 @@ La aplicación se implementa como una Single Page Application (SPA) modular estr
    - Lee JSON con los parámetros disponibles en Windows PowerShell 5.1; al no poder leer una ficha, intenta el backup y devuelve HTTP 500 con JSON explicativo si tampoco es válido.
 
 ### Registro, zonas horarias y persistencia
-- Los horarios de llamadas y turnos se almacenan como horas de reloj de Argentina; la fecha seleccionada se usa para presentar el equivalente de Nueva York con el offset estacional correspondiente.
+- Los horarios de llamadas y turnos se almacenan como horas de reloj de Argentina; la fecha seleccionada se usa para presentar la hora de Estados Unidos con la abreviatura EST/EDT, sin nombrar la ciudad. El cálculo usa `America/New_York` para conservar el offset estacional correcto.
 - La tabla asigna un número de orden a cada llamada (no reemplaza su ID) y permite editar inicio, fin y comentario en línea. Cada cambio pasa por el guardado único de `db.js`, actualiza los totales y deja visible si se confirmó en servidor o quedó solo en la caché local.
 - `guardarDia` persiste primero en `localStorage` y luego envía el JSON al servidor usando una solicitud de vida extendida (`keepalive`); la respuesta del endpoint se valida antes de informar respaldo exitoso.
 - Si falla el respaldo, el día queda en `pendientesServidor` junto con la copia local. Al iniciar o navegar, esa versión se reenvía antes de aceptar la remota, evitando perder cambios no sincronizados.
@@ -33,6 +33,11 @@ La aplicación se implementa como una Single Page Application (SPA) modular estr
 - La tabla ocupa el ancho completo debajo de los paneles de registro y resumen, y las herramientas de datos aparecen al final.
 - En viewports de hasta 1200 px, cada actividad se representa como una tarjeta con etiquetas por campo, comentarios completos y acciones visibles, evitando el scroll horizontal.
 - El desplegable de meses de la calculadora mensual usa el fondo oscuro del tema y texto claro para mantener el contraste de las opciones.
+
+### Controles de llamada y encabezado responsive
+- Hasta 1279 px, los tipos Audio y Video se presentan en dos columnas, Assignment en una fila completa y el botón principal en una fila a ancho completo. Se redujeron el tamaño de fuente y el padding para prevenir texto cortado y desbordes.
+- Hasta 1050 px, el reloj queda en el extremo derecho del encabezado y el selector de fecha ocupa la fila inferior.
+- El selector Tipo del formulario manual usa las etiquetas breves Audio, Video y Assignment; conserva los valores internos usados por la lógica de la aplicación.
 
 ---
 

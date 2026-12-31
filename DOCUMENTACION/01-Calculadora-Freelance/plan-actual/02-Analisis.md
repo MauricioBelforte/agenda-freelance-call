@@ -2,10 +2,15 @@
 
 ## Actualización: edición, zona horaria y guardado
 - La edición localiza el registro por su ID, conserva tipo e ID y actualiza solo inicio, fin y comentario; el cálculo diario y mensual se deriva de los datos editados.
-- Las cadenas almacenadas son hora argentina. Para presentar Nueva York se construye el instante UTC equivalente desde la fecha seleccionada y se formatea con `America/New_York`, evitando un offset fijo que falle con EST/EDT.
+- Las cadenas almacenadas son hora argentina. Para presentar la hora de Estados Unidos se construye el instante UTC equivalente desde la fecha seleccionada y se formatea con `America/New_York`, mostrando EST/EDT sin el nombre de la ciudad y evitando un offset fijo.
 - El autoguardado local es inmediato y la sincronización remota se valida con la respuesta de `/api/save-day`. Un fallo del servidor no debe presentarse como respaldo completo: la interfaz informa que el dato quedó solo en el navegador.
 - Los días sin confirmar se registran en `pendientesServidor`; el siguiente inicio o navegación reenvía la copia local antes de leer una versión remota, para que una copia anterior no borre cambios recientes.
 - La aplicación web no se migra ni se desactiva: se mantiene junto con un producto Windows paralelo para comparar operación y persistencia sin interrumpir el uso actual.
+
+## Presentación responsive de los controles
+- El panel de registro en tiempo real mantiene dos modalidades por fila hasta 1279 px; Assignment ocupa el ancho completo para conservar legible su etiqueta y tarifa.
+- El botón principal ocupa una fila completa en ese rango. Reducir tipografía y padding evita que las etiquetas se partan o desborden la tarjeta.
+- En el encabezado, el reloj se conserva alineado a la derecha mientras el selector de fecha baja a una segunda fila en pantallas de hasta 1050 px.
 
 ## Análisis del Dominio y Reglas de Cálculo
 
