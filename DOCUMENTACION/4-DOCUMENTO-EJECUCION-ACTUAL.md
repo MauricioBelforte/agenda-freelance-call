@@ -82,3 +82,4 @@ El servidor PowerShell (`backup_server.ps1`) levanta un servidor en `http://loca
 ## Logs de Ejecución Recientes
 - **2026-07-29**: Fix en `js/app.js` — Se eliminó la desestructuración de `window` al inicio del script que causaba que el reloj no se iniciara (mostraba `00:00:00`). Ahora el reloj se inicia de forma independiente y se accede a las funciones mediante `window.xxx`.
 - No se han registrado errores de compilación.
+- **2026-12-31 (legibilidad y tabla de escritorio)**: Web revisada entre 320 y 1920 px; el documento no excedió el viewport. Escritorio: 22/22 pruebas unitarias, `compileall` y build aislada de PyInstaller aprobados. La captura de la app de prueba con 60 llamadas mostró resumen y estado visibles; la automatización no confirmó el desplazamiento hasta la última fila. Build local `agenda-escritorio/dist/AgendaFreelance-actualizada.exe`: 10.916.619 bytes, SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`; no publicada.

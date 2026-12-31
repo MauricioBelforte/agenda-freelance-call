@@ -94,3 +94,8 @@ function mostrarLoader(text) { ... }
 function ocultarLoader() { ... }
 function mostrarToast(mensaje, tipo) { ... }
 ```
+
+## Ajustes responsive recientes
+- `css/app.css`: escala tipográfica y espaciado para escritorio, escala específica para móvil y uso completo del ancho de la ventana.
+- `css/app.css`: controles de llamada, resumen financiero, selector mensual y celdas de actividades reorganizados en breakpoints de 480, 600, 1024 y 1200 px.
+- `index.html` mantiene la sección de actividades de ancho completo y las herramientas de datos al final del flujo.

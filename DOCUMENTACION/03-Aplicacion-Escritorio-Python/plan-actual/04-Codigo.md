@@ -15,10 +15,17 @@ Prototipo funcional implementado como producto independiente de la web. Guarda u
 - `dist/AgendaFreelance.exe`: artefacto de build local; se genera y valida, no se mantiene como fuente versionada.
 
 ## Verificación
-21/21 pruebas unitarias y `compileall` fueron verificados en Windows para la versión actual. Al cerrar con la X se vuelve a guardar el día; la ventana solo se cierra si el guardado final funciona. El ejecutable `v1.1.0` se construyó como `dist/AgendaFreelance.exe` con PyInstaller. La medición del resumen mensual con 365 fichas indexadas y las 31 del mes cargadas fue de 0,09 s. La aceptación manual de formularios y la ubicación definitiva de datos quedan pendientes de validar con el cliente.
+22/22 pruebas unitarias y `compileall` fueron verificados en Windows para la versión actual. Al cerrar con la X se vuelve a guardar el día; la ventana solo se cierra si el guardado final funciona. El ejecutable `v1.1.0` se construyó como `dist/AgendaFreelance.exe` con PyInstaller. La medición del resumen mensual con 365 fichas indexadas y las 31 del mes cargadas fue de 0,09 s. La aceptación manual de formularios, el desplazamiento hasta la última fila y la ubicación definitiva de datos quedan pendientes de validar.
 
 ## Distribución
 - Release pública `v1.0.0`: [Agenda Freelance para Windows](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.0.0).
 - Asset publicado: `AgendaFreelance.exe`, 10.911.770 bytes, SHA-256 `712304D2857F5F16A9CB71851E63E1F6D0C351F7710C4E514926971551480D09`.
 - Build local `v1.1.0`: 10.913.573 bytes, SHA-256 `12C6C3BEC153CC88AC9167DB6FB42C2231AF250EAA47DC6235910DCAF42B40E3`; publicación pendiente de confirmación.
 - El ejecutable no contiene la carpeta `data`; las fichas JSON se crean junto al `.exe` y deben copiarse aparte al migrar de PC.
+- Build local actualizada: `dist/AgendaFreelance-actualizada.exe`, 10.916.619 bytes, SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`. Se generó sin reemplazar el `AgendaFreelance.exe` que permanecía abierto; no está publicada en GitHub.
+
+## Ajustes de ventana y tabla
+- `app.py`, `AgendaApp.__init__`: calcula geometría inicial y tamaño mínimo sin superar la resolución de pantalla.
+- `app.py`, `AgendaApp._crear_interfaz`: la tabla dentro de `marco_tabla` usa altura inicial de seis filas, `yscrollcommand`/`xscrollcommand` y barras de desplazamiento en ambos ejes.
+- `app.py`, `AgendaApp._renderizar`: carga todas las llamadas; la cantidad visible depende del espacio asignado y no limita los registros renderizados.
+- `tests/test_app.py`: verifica el renderizado ordenado de 60 llamadas sintéticas.

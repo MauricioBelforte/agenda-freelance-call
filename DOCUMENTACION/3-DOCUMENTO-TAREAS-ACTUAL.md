@@ -88,3 +88,12 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Completar el diseño de tarjetas responsive para actividades y lectura de comentarios
 - [x] Ejecutar las suites web y escritorio y generar el ejecutable `v1.1.0`
 - [ ] Publicar la Release pública `v1.1.0` después de la confirmación del usuario
+
+## Fase 13: Legibilidad y ventana adaptable
+- [x] Ampliar fuentes y reducir márgenes de la web en pantallas de escritorio
+- [x] Reorganizar controles, resúmenes y actividades para evitar choques en móvil
+- [x] Ajustar el tamaño inicial de la ventana Python a la resolución disponible
+- [x] Agregar barras de desplazamiento a la tabla de llamadas y conservar visibles el resumen y el pie
+- [x] Probar el renderizado con 60 llamadas sintéticas aisladas y documentar el alcance visual verificado
+- [x] Generar una build local actualizada sin sobrescribir la instancia en uso
+- [ ] Confirmar manualmente que el scroll alcanza la última llamada en la aplicación de escritorio

@@ -16,3 +16,8 @@
 - [x] Transferir tarifas en importación/exportación y admitir copias anteriores sin tarifas
 - [x] Probar tarifa cero, rechazo de valores inválidos y conservación de los datos existentes
 - [ ] Validar manualmente el flujo completo de formularios con el cliente y definir la carpeta definitiva de datos
+- [x] Calcular el tamaño inicial de la ventana dentro de la resolución disponible
+- [x] Reducir la altura base de la tabla y conectar scroll vertical y horizontal
+- [x] Verificar con 60 llamadas sintéticas que se rendericen todas y que el resumen y el estado sigan visibles
+- [x] Generar una build local actualizada sin reemplazar el ejecutable que permanecía abierto
+- [ ] Confirmar manualmente que el scroll permite llegar a la última llamada

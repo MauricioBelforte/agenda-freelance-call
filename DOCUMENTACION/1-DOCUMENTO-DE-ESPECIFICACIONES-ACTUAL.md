@@ -75,6 +75,11 @@ Para llamadas independientes cobradas por minuto:
    - Persistir las tarifas en `localStorage` en web y en `data/tarifas.json` en escritorio; incluirlas en las copias JSON de importación/exportación.
    - Recalcular inmediatamente el día y el mes al guardar una nueva tarifa. La tarifa de turnos por hora queda fuera de esta configuración.
 
+## Presentación adaptable
+- La versión web debe ampliar la tipografía general y aprovechar el ancho disponible en escritorio, con márgenes laterales reducidos.
+- Las actividades del día deben ocupar el ancho completo; en pantallas pequeñas se presentan como tarjetas con campos legibles, acciones accesibles y sin desbordamiento horizontal.
+- La aplicación de escritorio debe calcular su tamaño inicial según la resolución, mantener visibles el resumen y el estado de guardado, y permitir recorrer tablas con muchas llamadas mediante scroll.
+
 ## Decisiones de plataforma
 - La vista de doble horario satisface el mínimo solicitado. No se requiere un ajuste adicional hasta que se confirme otra regla de visualización.
 - La aplicación web actual se conserva como producto funcional y no se reemplaza.

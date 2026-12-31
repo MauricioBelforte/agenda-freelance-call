@@ -34,3 +34,9 @@ Este checklist es específico del componente y detalla el avance detallado de la
 - [x] Escribir casos de prueba para consolidado diario y mensual
 - [x] Ejecutar suite y verificar que el 100% de los tests pasen con éxito
 - [x] Registrar resultados en `07-Resultados-Testings.md`
+
+## Legibilidad en escritorio y móvil
+- [x] Aumentar la tipografía general y reducir los márgenes laterales de la web en escritorio
+- [x] Evitar desbordamiento horizontal y solapamientos en tarjetas de actividad, controles y resúmenes móviles
+- [x] Mantener las actividades a ancho completo y las herramientas de datos al final de la página
+- [x] Revisar el layout en viewports de 320 a 1920 px

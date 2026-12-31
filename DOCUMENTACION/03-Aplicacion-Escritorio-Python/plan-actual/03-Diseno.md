@@ -22,3 +22,8 @@ La ventana presenta la fecha seleccionada, formulario de llamada/turno, lista nu
 
 ## Distribución
 `ejecutar.bat` inicia Python en desarrollo. `crear_ejecutable.bat` produce una build PyInstaller empaquetada y sin consola. Web y escritorio mantienen carpetas de datos separadas.
+
+## Ventana y tabla de actividades
+- El tamaño inicial se calcula desde la resolución disponible y la ventana se centra sin exceder el ancho o alto de pantalla.
+- La tabla solicita seis filas como altura base, pero puede crecer con el espacio libre; las barras vertical y horizontal permiten navegar datos que no entren en el área visible.
+- El resumen diario/mensual y el estado de guardado quedan debajo de la tabla y visibles en la ventana inicial.

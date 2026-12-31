@@ -15,8 +15,14 @@ class AgendaApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title("Agenda Freelance - Escritorio")
-        self.geometry("1180x820")
-        self.minsize(980, 680)
+        ancho_pantalla = self.winfo_screenwidth()
+        alto_pantalla = self.winfo_screenheight()
+        ancho_ventana = min(1440, max(1, ancho_pantalla - 40))
+        alto_ventana = min(900, max(1, alto_pantalla - 80))
+        x = max(0, (ancho_pantalla - ancho_ventana) // 2)
+        y = max(0, (alto_pantalla - alto_ventana) // 2)
+        self.geometry(f"{ancho_ventana}x{alto_ventana}+{x}+{y}")
+        self.minsize(min(980, ancho_ventana), min(680, alto_ventana))
 
         self.fecha_actual = calculos.ahora_argentina().date()
         self.dia_actual = {"turnos": [], "llamadas": []}
@@ -133,7 +139,6 @@ class AgendaApp(tk.Tk):
         ttk.Button(barra_acciones, text="Importar copia JSON", command=self._importar).pack(side="right", padx=5)
 
         columnas = ("numero", "actividad", "inicio", "fin", "real", "pagada", "comentario", "subtotal")
-        self.tabla = ttk.Treeview(contenedor, columns=columnas, show="headings", height=12)
         titulos = {
             "numero": "N.º",
             "actividad": "Actividad",
@@ -154,10 +159,37 @@ class AgendaApp(tk.Tk):
             "comentario": 240,
             "subtotal": 90,
         }
+        marco_tabla = ttk.Frame(contenedor)
+        marco_tabla.pack(fill="both", expand=True)
+        self.tabla = ttk.Treeview(
+            marco_tabla,
+            columns=columnas,
+            show="headings",
+            height=6,
+        )
         for columna in columnas:
             self.tabla.heading(columna, text=titulos[columna])
             self.tabla.column(columna, width=anchos[columna], anchor="w")
-        self.tabla.pack(fill="both", expand=True)
+
+        barra_vertical = ttk.Scrollbar(
+            marco_tabla,
+            orient="vertical",
+            command=self.tabla.yview,
+        )
+        barra_horizontal = ttk.Scrollbar(
+            marco_tabla,
+            orient="horizontal",
+            command=self.tabla.xview,
+        )
+        self.tabla.configure(
+            yscrollcommand=barra_vertical.set,
+            xscrollcommand=barra_horizontal.set,
+        )
+        self.tabla.grid(row=0, column=0, sticky="nsew")
+        barra_vertical.grid(row=0, column=1, sticky="ns")
+        barra_horizontal.grid(row=1, column=0, sticky="ew")
+        marco_tabla.columnconfigure(0, weight=1)
+        marco_tabla.rowconfigure(0, weight=1)
 
         resumen = ttk.LabelFrame(contenedor, text="Resumen", padding=8)
         resumen.pack(fill="x", pady=10)

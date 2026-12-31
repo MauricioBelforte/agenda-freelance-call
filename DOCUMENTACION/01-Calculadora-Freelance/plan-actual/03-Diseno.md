@@ -60,3 +60,8 @@ interface Llamada {
   comentario: string;
 }
 ```
+
+## Legibilidad y layout responsive
+- En escritorio la escala base es 125% y en viewports de hasta 480 px se ajusta a 112.5%; el contenedor principal aprovecha el ancho disponible con 10 px de margen lateral.
+- La sección de actividades ocupa todo el ancho y las herramientas de datos permanecen al final de la página.
+- Hasta 1200 px, las actividades se muestran como tarjetas con etiquetas; hasta 600 px cada tarjeta pasa a una columna con valores y acciones acomodados para evitar solapamientos.

@@ -38,6 +38,7 @@
 }
 
 html {
+  font-size: 125%;
   min-height: 100%;
   isolation: isolate;
   background-color: hsl(var(--bg-primary));
@@ -83,7 +84,7 @@ body {
 /* Header & Reloj */
 header {
   width: 100%;
-  padding: 1.5rem 2rem;
+  padding: 1rem 10px;
   background: rgba(var(--bg-secondary), 0.5);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -125,7 +126,7 @@ header {
 
 .realtime-clock {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 2.2rem;
+  font-size: 2rem;
   color: hsl(var(--accent-cyan));
   text-shadow: var(--glow-cyan);
   letter-spacing: 1px;
@@ -230,6 +231,10 @@ header {
 }
 
 @media (max-width: 480px) {
+  html {
+    font-size: 112.5%;
+  }
+
   .day-selector-card {
     gap: 0.25rem;
     padding: 0.3rem;
@@ -254,17 +259,18 @@ header {
     padding: 0 0.2rem;
     font-size: 0.8rem;
   }
+
 }
 
 /* Contenedor Principal (Grid Layout) */
 main {
-  max-width: 1400px;
+  max-width: none;
   width: 100%;
-  margin: 2rem auto 0 auto;
-  padding: 0 1.5rem;
+  margin: 1rem auto 0 auto;
+  padding: 0 10px;
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 2rem;
+  gap: 1rem;
 }
 
 .left-column,
@@ -290,7 +296,7 @@ main {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 24px;
-  padding: 1.8rem;
+  padding: 1.25rem;
   box-shadow: var(--glow-card);
   margin-bottom: 2rem;
   position: relative;
@@ -535,6 +541,35 @@ main {
   transform: translateY(0);
 }
 
+@media (max-width: 480px) {
+  .live-controls-row {
+    align-items: stretch;
+  }
+
+  .mode-selector {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mode-btn {
+    display: block;
+    min-width: 0;
+    padding: 0.5rem 0.25rem;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .mode-btn[data-type="assignment"] {
+    grid-column: 1 / -1;
+  }
+
+  .live-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* Cronómetro Activo */
 .call-timer-display {
   display: flex;
@@ -563,7 +598,7 @@ main {
 
 .timer-clock {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 2rem;
+  font-size: 1.8rem;
   letter-spacing: 1px;
 }
 
@@ -862,6 +897,7 @@ tr:hover td {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    width: 100%;
     padding: 0.35rem 0.4rem;
     border: 0;
   }
@@ -914,6 +950,37 @@ tr:hover td {
   }
 }
 
+@media (max-width: 600px) {
+  .table-responsive tbody tr.activity-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .table-responsive tbody tr.activity-row td {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    padding: 0.45rem 0.3rem;
+  }
+
+  .table-responsive tbody tr.activity-row td::before {
+    margin-bottom: 0;
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+  }
+
+  .table-responsive tbody tr.activity-row td[data-label="Comentario"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .table-responsive tbody tr.activity-row td[data-label="Acciones"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
 .save-status {
   min-height: 1.25rem;
   color: hsl(var(--text-muted));
@@ -937,7 +1004,7 @@ tr:hover td {
   background: linear-gradient(135deg, rgba(var(--bg-card), 0.7) 0%, rgba(292, 90%, 60%, 0.06) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
-  padding: 2rem;
+  padding: 1.25rem;
   margin-bottom: 2rem;
   box-shadow: var(--glow-card);
   position: relative;
@@ -964,7 +1031,7 @@ tr:hover td {
 }
 
 .financial-total {
-  font-size: 3rem;
+  font-size: 2.7rem;
   font-weight: 800;
   color: hsl(var(--text-primary));
   margin: 0.5rem 0;
@@ -975,7 +1042,7 @@ tr:hover td {
 }
 
 .financial-total span {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 500;
   color: hsl(var(--accent-cyan));
 }
@@ -1045,7 +1112,7 @@ tr:hover td {
 }
 
 .stat-val {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: hsl(var(--accent-cyan));
   margin-bottom: 0.2rem;
@@ -1104,6 +1171,78 @@ tr:hover td {
 .monthly-item-right {
   font-weight: 700;
   color: hsl(var(--accent-success));
+}
+
+@media (max-width: 480px) {
+  .financial-card {
+    padding: 1rem;
+  }
+
+  .breakdown-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  .breakdown-row span:first-child,
+  .breakdown-row span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .monthly-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .monthly-header select {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .stats-grid {
+    gap: 0.5rem;
+  }
+
+  .stat-box {
+    min-width: 0;
+    padding: 0.75rem 0.4rem;
+  }
+
+  .stat-val {
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+  }
+
+  .stat-lbl {
+    font-size: 0.7rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .monthly-list-item {
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .monthly-item-left {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .monthly-item-date,
+  .monthly-item-sub {
+    overflow-wrap: anywhere;
+  }
+
+  .monthly-item-right {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
 }
 
 /* Panel de Configuración e Importación/Exportación */

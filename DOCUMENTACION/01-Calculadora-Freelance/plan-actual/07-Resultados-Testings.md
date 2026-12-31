@@ -47,3 +47,8 @@
 - Se abrió y cerró el diálogo de tarifas en la página local con Cancelar, sin modificar la configuración del navegador del cliente.
 - En 360, 768, 1024 y 1280 px, la tabla mostró tarjetas etiquetadas en pantallas pequeñas y filas tabulares en escritorio. El ancho del documento no superó el viewport y las nueve celdas conservaron sus etiquetas; los comentarios dejaron de truncarse.
 - La sincronización real continúa informando HTTP 500 para la ficha preexistente `2026-08-14.json`; los datos locales se conservaron y esa ficha no se modificó.
+
+## Legibilidad responsive (2026-12-31)
+- Se revisaron viewports entre 320 y 1920 px; el ancho del documento coincidió con el viewport. A 1912 px de ancho útil, `main` ocupó los 1912 px disponibles.
+- A 768 px las actividades se distribuyeron en dos columnas; en móvil se usó una columna. No se observaron desbordamientos horizontales ni solapamientos en las actividades o los resúmenes revisados.
+- Las herramientas permanecen al final de la página y las actividades ocupan su panel de ancho completo.

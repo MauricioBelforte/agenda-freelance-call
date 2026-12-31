@@ -130,3 +130,8 @@ El usuario recibe un indicador del guardado: sincronizado con servidor o guardad
 - El servidor usa `Argentina Standard Time` (UTC-3)
 - El backup se ejecuta cuando la hora Argentina >= 20:00
 - No depende de la zona horaria del sistema
+
+## Ajustes recientes de legibilidad
+- En web, la escala tipográfica aumenta en escritorio y se ajusta en móvil; el `main` usa el ancho disponible con 10 px de margen lateral.
+- La lista de actividades mantiene su panel de ancho completo y cambia de filas a tarjetas etiquetadas en viewports de hasta 1200 px; en hasta 600 px usa una sola columna.
+- En escritorio, la ventana se centra y limita a la resolución disponible. La tabla reserva una altura inicial menor y usa barras vertical y horizontal, dejando espacio para el resumen y el estado.
