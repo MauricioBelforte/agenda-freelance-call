@@ -1,0 +1,29 @@
+# Componente: Calculadora Freelance - Checklist de Tareas Vigente
+
+## Mejora: edición, zona horaria y autoguardado
+- [x] Numerar llamadas independientemente de su ID persistente
+- [x] Editar hora de inicio, hora de fin y comentario de una llamada existente
+- [x] Mostrar inicio y fin en hora argentina y de Nueva York (EST/EDT)
+- [x] Capturar horarios en referencia argentina, incluyendo turnos manuales
+- [x] Mostrar el resultado real del guardado local y del respaldo del servidor
+- [x] Validar las pruebas nuevas y documentar sus resultados
+
+Este checklist es específico del componente y detalla el avance detallado de las tareas técnicas.
+
+## Tareas de Desarrollo
+- [x] Implementar funciones de conversión de tiempo y utilidades en `js/calculadora.js`
+- [x] Implementar la regla de minutos de reloj en `js/calculadora.js`
+- [x] Implementar el algoritmo de superposición horaria en `js/calculadora.js`
+- [x] Desarrollar almacenamiento en `localStorage` en `js/db.js`
+- [x] Desarrollar funciones de importación/exportación JSON en `js/db.js`
+- [x] Diseñar estilos responsive premium de Glassmorphism en `css/app.css`
+- [x] Crear estructura DOM e interfaces interactivas en `index.html`
+- [x] Implementar temporizadores de reloj digital e interactividad en `js/app.js`
+
+## Tareas de Pruebas y Testing
+- [x] Crear suite de pruebas en `tests.html`
+- [x] Escribir casos de prueba para el cálculo de minutos cobrados
+- [x] Escribir casos de prueba para turnos superpuestos con llamadas
+- [x] Escribir casos de prueba para consolidado diario y mensual
+- [x] Ejecutar suite y verificar que el 100% de los tests pasen con éxito
+- [x] Registrar resultados en `07-Resultados-Testings.md`

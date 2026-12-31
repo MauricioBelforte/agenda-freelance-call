@@ -1,0 +1,15 @@
+# Datos de trabajo y copias locales
+/data/exports/*.json
+/data/backups/*.json
+/data/server.log
+/agenda-escritorio/data/
+
+# Python y empaquetado
+__pycache__/
+*.py[cod]
+/.venv/
+/agenda-escritorio/build/
+/agenda-escritorio/dist/
+
+# Archivos temporales locales
+/Logs/output.txt

@@ -1,0 +1,20 @@
+# Aplicación de escritorio Python - Plan actual de testing
+
+## Unitarias
+- Minutos de llamada con y sin segundos, cruces horarios y duración inválida.
+- Superposición de turnos en los bordes y llamadas que cruzan medianoche.
+- Conversión Argentina/Nueva York en invierno, verano y cambio de fecha.
+- Totales diarios/mensuales y redondeo monetario.
+
+## Integración y errores
+- Alta/edición/eliminación persiste en el archivo del día y sobrevive al reinicio.
+- Una escritura fallida mantiene intacta la copia previa y muestra un error.
+- JSON corrupto o esquema inválido se informa sin reemplazar datos existentes.
+- Importar/exportar conserva llamadas, turnos, comentarios e identificadores.
+- Cada cambio invoca el guardado automáticamente sin botón manual.
+
+## Windows y rendimiento
+- Ejecutar el paquete de pruebas con `python -m unittest discover -s tests`.
+- Abrir/cerrar la ventana repetidamente y verificar que no quede proceso servidor.
+- Medir el resumen mensual con 365 fichas diarias: enumerar el año y cargar las 31 del mes en menos de 2 segundos.
+- Verificar que el `.exe` inicia en Windows sin instalación de Python ni consola adicional.

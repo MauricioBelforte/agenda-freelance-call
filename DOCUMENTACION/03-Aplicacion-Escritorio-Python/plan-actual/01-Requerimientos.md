@@ -1,0 +1,18 @@
+# Aplicación de escritorio Python - Requerimientos actuales
+
+## Objetivo
+Agregar una alternativa Windows autónoma para el cliente actual, conservando funcional y separada la aplicación web.
+
+## Funciones requeridas
+- Alta manual y en tiempo real de llamadas, turnos por hora y comentarios.
+- Edición de hora de inicio, hora de fin y comentario; eliminación y numeración de llamadas.
+- Cálculos diarios y mensuales conforme a las reglas de negocio web.
+- Entradas horarias en Argentina y presentación equivalente de Nueva York con EST/EDT.
+- Guardado automático local por cada modificación y recuperación al reiniciar.
+- Importación/exportación JSON como transferencia manual entre productos.
+
+## Restricciones
+- Ejecutar sin servidor web, motor de base de datos o conexión a internet.
+- Usar Tkinter y JSON por día como primera opción para un cliente individual y una PC.
+- No leer ni modificar el almacén de la web por defecto.
+- Empaquetar a ejecutable Windows; validar antes de entregar al cliente.

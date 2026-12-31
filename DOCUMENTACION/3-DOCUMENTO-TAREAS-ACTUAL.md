@@ -1,0 +1,76 @@
+# 3. Documento de Tareas Actual (Checklist Global)
+
+Este checklist detalla el estado actual del desarrollo del proyecto global.
+
+## Fase 1: Especificaciones y Diseño
+- [x] Recolectar requerimientos y reglas de redondeo de llamadas
+- [x] Recolectar requerimientos de turnos por hora y superposiciones
+- [x] Definir arquitectura modular e interfaz premium (SPA)
+- [x] Crear documentación de especificaciones y diseño inicial
+
+## Fase 2: Configuración de Documentación de Componente (01-Calculadora-Freelance)
+- [x] Crear carpetas `DOCUMENTACION/01-Calculadora-Freelance/plan-inicial/`
+- [x] Crear carpetas `DOCUMENTACION/01-Calculadora-Freelance/plan-actual/`
+- [x] Inicializar los 7 archivos requeridos en plan-inicial y plan-actual
+
+## Fase 3: Desarrollo de la Lógica y Persistencia
+- [x] Implementar algoritmo de minutos cobrados por llamada en `js/calculadora.js`
+- [x] Implementar algoritmo de intersección de turnos y llamadas en `js/calculadora.js`
+- [x] Implementar persistencia y serialización JSON en `js/db.js`
+- [x] Implementar suite de tests en `tests.html` para validar la lógica del negocio
+
+## Fase 4: Desarrollo de la Interfaz y Estilos (Aesthetics Premium)
+- [x] Crear hoja de estilos `css/app.css` (Glassmorphism, temas HSL, reloj neón)
+- [x] Crear estructura HTML en `index.html` (Reloj interactivo, paneles de control, calculadora mensual)
+- [x] Implementar interactividad y eventos de UI en `js/app.js`
+
+## Fase 5: Verificación, Testing y Cierre
+- [x] Ejecutar plan de testings y registrar resultados
+- [x] Realizar pruebas manuales de superposición y redondeo
+- [x] Generar logs de cambios en `Logs/`
+- [x] Finalizar y compilar el entregable
+
+## Fase 6: Sistema de Respaldo Automático (Componente 02)
+- [x] Analizar problema de localStorage no persistente con file://
+- [x] Evaluar alternativas (Python, Node.js, PowerShell, Chrome Extension)
+- [x] Diseñar arquitectura de carpetas (exports/ y backups/)
+- [x] Definir sistema de prioridad de archivos
+- [x] Crear servidor PowerShell (`backup_server.ps1`)
+- [x] Implementar API REST (save-day, load-day, all-days, export-full, backup)
+- [x] Implementar scheduler de backup automático a las 8 PM (hora Argentina UTC-3)
+- [x] Implementar lógica de prioridad de archivos (full_backup > export diario > backup)
+- [x] Modificar `js/db.js` para sincronización con servidor
+- [x] Modificar `js/app.js` para integración con servidor
+- [x] Crear scripts de inicio (iniciar_servidor.vbs, iniciar_agenda.bat)
+- [x] Crear script de instalación en inicio de Windows
+- [x] Probar endpoints del servidor
+- [x] Verificar zona horaria Argentina
+- [x] Documentar componente en `DOCUMENTACION/02-Sistema-Respaldo-Automatico/`
+
+## Fase 7: Edición, zonas horarias y guardado automático continuo
+- [x] Documentar las especificaciones nuevas en los planes actuales de los componentes 01 y 02
+- [x] Numerar las llamadas y permitir editar horas y comentarios
+- [x] Interpretar las horas manuales de turnos como hora argentina y mostrar ambas horas en cada llamada
+- [x] Confirmar y mostrar el resultado de cada guardado local y sincronización automática
+- [x] Reintentar cambios locales pendientes sin reemplazarlos por una copia remota anterior
+- [x] Ejecutar y documentar pruebas de edición, conversión horaria, persistencia y regresiones
+- [x] Evaluar mantener la web y agregar un producto paralelo de escritorio, sin migración sustitutiva
+
+## Fase 8: Módulo paralelo de escritorio para Windows
+- [x] Crear `DOCUMENTACION/03-Aplicacion-Escritorio-Python/` con planes iniciales y actuales
+- [x] Crear `agenda-escritorio/` como aplicación Python independiente de la web
+- [x] Implementar registro, edición, cálculos y resúmenes con guardado automático en JSON diarios
+- [x] Empaquetar y verificar el ejecutable Windows sin servidor ni base de datos residente
+- [x] Documentar pruebas, límites de intercambio de datos y resultados en el componente 03
+- [ ] Validar con el cliente la interacción completa de formularios y la ubicación definitiva de los datos
+
+## Fase 9: Correcciones visuales y registro de mejoras
+- [x] Crear `DOCUMENTACION/5-BUGS.MD` como backlog de mejoras
+- [x] Corregir el desbordamiento del botón “Hoy” en la navegación de fechas
+- [x] Estabilizar el fondo gradiente y validar el layout entre 360 y 1280 px
+- [x] Ejecutar y documentar las suites web y escritorio
+
+## Fase 10: Robustez del servidor y datos locales
+- [x] Hacer compatible la lectura JSON del servidor con Windows PowerShell 5.1
+- [x] Probar recuperación desde backup y error JSON explícito cuando no existe copia válida
+- [ ] Recuperar la ficha `2026-08-14.json` desde el historial de OneDrive o una copia externa válida

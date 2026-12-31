@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Call & Hour Tracker</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- Loader Overlay (Requisito UX) -->
+  <div id="loader" class="loader-overlay">
+    <div class="spinner"></div>
+    <div id="loader-text" class="loader-text">Procesando datos...</div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i id="toast-icon" class="fa-solid"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo-section">
+      <h1>Freelance Tracker</h1>
+      <p>Control de horas y minutos en llamadas</p>
+    </div>
+
+    <!-- Navegación de Fecha -->
+    <div class="day-selector-card">
+      <button id="btn-prev-day" title="Día Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+      <input type="date" id="current-date-input">
+      <button id="btn-next-day" title="Día Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+      <button id="btn-today" title="Hoy" class="backup-btn" style="padding: 0.3rem 0.6rem; border-radius: 8px;"><i class="fa-solid fa-calendar-day"></i> Hoy</button>
+    </div>
+
+    <!-- Reloj en Tiempo Real (Requisito Funcional) -->
+    <div class="realtime-clock-container">
+      <div id="realtime-clock" class="realtime-clock">00:00:00</div>
+      <span class="argentina-label">Argentina</span>
+      <div id="realtime-date" class="realtime-date">Cargando fecha...</div>
+      <!-- Reloj USA (EST) -->
+      <div class="usa-clock-row">
+        <div id="realtime-clock-usa" class="realtime-clock usa-clock">00:00:00</div>
+        <div id="realtime-date-usa" class="realtime-date usa-date">Cargando...</div>
+        <span class="usa-label">EST (Estados Unidos)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Grid Principal -->
+  <main>
+    
+    <!-- Columna Izquierda (Operativa) -->
+    <section class="left-column">
+      
+      <!-- Panel de Registro en Tiempo Real -->
+      <div class="glass-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-circle-play"></i> Registro de Llamada en Tiempo Real</h2>
+        
+        <div class="live-tracker-box">
+          <div class="live-controls-row">
+            <!-- Selector de Tipo -->
+            <div class="mode-selector" id="live-type-selector">
+              <button class="mode-btn active" data-type="audio"><i class="fa-solid fa-phone"></i> Audio ($0.13/m)</button>
+              <button class="mode-btn" data-type="video"><i class="fa-solid fa-video"></i> Video ($0.17/m)</button>
+              <button class="mode-btn" data-type="assignment"><i class="fa-solid fa-briefcase"></i> Assignment ($0.17/m)</button>
+            </div>
+
+            <!-- Botón Iniciar/Finalizar -->
+            <button id="btn-live-call" class="live-action-btn start">
+              <i class="fa-solid fa-play"></i> Iniciar Llamada
+            </button>
+          </div>
+
+          <!-- Cronómetro Activo (Visible solo al iniciar llamada) -->
+          <div id="live-timer-panel" class="call-timer-display" style="display: none;">
+            <div class="timer-dot"></div>
+            <div id="live-timer-clock" class="timer-clock">00:00</div>
+            <div class="timer-details">
+              Inicio: <span id="live-timer-start-time">--:--:--</span>
+            </div>
+          </div>
+
+          <!-- Comentario rápido (Se guarda junto a la llamada) -->
+          <div class="input-group" id="live-comment-group" style="margin-top: 0.5rem;">
+            <label for="live-call-comment">Comentario o detalle de la llamada</label>
+            <input type="text" id="live-call-comment" placeholder="Ej. Cliente Juan - Soporte técnico..." autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de Registro Manual (Pestañas) -->
+      <div class="glass-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-keyboard"></i> Registrar Actividades Manuales</h2>
+        
+        <!-- Pestañas para Llamada / Turno -->
+        <div class="mode-selector" style="margin-bottom: 1.5rem;" id="manual-tabs">
+          <button class="mode-btn active" data-tab="llamada"><i class="fa-solid fa-phone-volume"></i> Llamada Manual</button>
+          <button class="mode-btn" data-tab="turno"><i class="fa-solid fa-clock"></i> Turno por Hora</button>
+        </div>
+
+        <!-- Formulario Llamada Manual -->
+        <form id="form-manual-call" class="horizontal-form">
+          <div class="input-group">
+            <label for="m-call-type">Tipo</label>
+            <select id="m-call-type">
+              <option value="audio">Llamada Audio</option>
+              <option value="video">Llamada Video</option>
+              <option value="assignment">Llamada Assignment</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="m-call-start">Hora Inicio (Argentina)</label>
+            <input type="time" id="m-call-start" required step="1">
+          </div>
+          <div class="input-group">
+            <label for="m-call-end">Hora Fin (Argentina)</label>
+            <input type="time" id="m-call-end" required step="1">
+          </div>
+          <div class="input-group" style="flex: 2;">
+            <label for="m-call-comment">Comentario</label>
+            <input type="text" id="m-call-comment" placeholder="Detalle de la llamada...">
+          </div>
+          <button type="submit" class="form-submit-btn">
+            <i class="fa-solid fa-plus"></i> Agregar
+          </button>
+        </form>
+
+        <!-- Formulario Turno por Hora (Oculto inicialmente) -->
+        <form id="form-manual-shift" class="horizontal-form" style="display: none;">
+          <div class="input-group">
+            <label for="m-shift-start">Hora Inicio (Argentina)</label>
+            <input type="time" id="m-shift-start" required>
+          </div>
+          <div class="input-group">
+            <label for="m-shift-end">Hora Fin (Argentina)</label>
+            <input type="time" id="m-shift-end" required>
+          </div>
+          <div class="input-group" style="flex: 2; opacity: 0.7;">
+            <label>Tarifa Fija</label>
+            <input type="text" value="$7.50 por Hora" readonly style="background: rgba(255,255,255,0.02); cursor: default;">
+          </div>
+          <button type="submit" class="form-submit-btn">
+            <i class="fa-solid fa-plus"></i> Crear Turno
+          </button>
+        </form>
+      </div>
+
+      <!-- Tabla de Registros del Día -->
+      <div class="glass-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-list-check"></i> Actividades Registradas el Día de Hoy</h2>
+        <p id="save-status" class="save-status" role="status" aria-live="polite">Los cambios se guardan automáticamente.</p>
+        
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>N.º</th>
+                <th>Actividad / Tipo</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Duración Real</th>
+                <th>Duración Pagada</th>
+                <th>Comentarios / Detalles</th>
+                <th>Subtotal</th>
+                <th style="width: 80px; text-align: center;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="daily-activities-body">
+              <!-- Carga dinámica por app.js -->
+              <tr>
+                <td colspan="9" style="text-align: center; color: hsl(var(--text-muted)); padding: 2rem;">
+                  No hay actividades registradas para este día.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Columna Derecha (Resúmenes e Historial) -->
+    <section class="right-column">
+      
+      <!-- Panel de Ganancias del Día -->
+      <div class="financial-card">
+        <div class="financial-label">Total a Cobrar Hoy</div>
+        <div class="financial-total"><span style="color: hsl(var(--text-primary)); font-size: 1.8rem; font-weight:700;">$</span><span id="day-total-value">0.00</span> <span>USD</span></div>
+        
+        <div class="financial-breakdown">
+          <div class="breakdown-row">
+            <span>Turnos por Hora ($7.50/h):</span>
+            <span id="day-shift-income">$0.00 (0.0h)</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Llamadas de Audio ($0.13/m):</span>
+            <span id="day-audio-income">$0.00 (0 min)</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Llamadas de Video ($0.17/m):</span>
+            <span id="day-video-income">$0.00 (0 min)</span>
+          </div>
+          <div class="breakdown-row" style="border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 0.5rem; margin-top: 0.2rem;">
+            <span>Llamadas Totales en Turnos:</span>
+            <span id="day-calls-in-shift" style="color: hsl(var(--accent-cyan));">0 min (Gratis)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Calculadora Mensual -->
+      <div class="glass-panel monthly-card">
+        <div class="monthly-header">
+          <h2 class="panel-title" style="margin-bottom: 0;"><i class="fa-solid fa-calculator"></i> Calculadora Mensual</h2>
+          <!-- Selector de Mes -->
+          <select id="monthly-picker">
+            <!-- Carga dinámica de meses -->
+          </select>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="stat-monthly-total" class="stat-val">$0.00</div>
+            <div class="stat-lbl">Ganancia Total</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-monthly-days" class="stat-val">0</div>
+            <div class="stat-lbl">Días Activos</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-monthly-hours" class="stat-val">0h</div>
+            <div class="stat-lbl">Horas Turno</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-monthly-calls" class="stat-val">0</div>
+            <div class="stat-lbl">Total Llamadas</div>
+          </div>
+        </div>
+
+        <!-- Lista de Totales Diarios -->
+        <h3 style="font-size: 0.9rem; font-weight: 700; color: hsl(var(--text-secondary)); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Totales por Día</h3>
+        <div class="monthly-list" id="monthly-days-list">
+          <div style="text-align: center; color: hsl(var(--text-muted)); padding: 1.5rem; font-size: 0.85rem;">
+            No hay registros para este mes.
+          </div>
+        </div>
+      </div>
+
+      <!-- Resguardo y Configuración -->
+      <div class="glass-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Herramientas y Datos</h2>
+        
+        <div class="backup-section">
+          <button id="btn-export" class="backup-btn"><i class="fa-solid fa-file-export"></i> Exportar Copia JSON</button>
+          
+          <label for="import-file" class="backup-btn" style="cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-file-import"></i> Importar Copia
+          </label>
+          <input type="file" id="import-file" accept=".json" style="display: none;">
+
+          <button id="btn-reset-db" class="backup-btn danger-action"><i class="fa-solid fa-trash-can"></i> Reiniciar Base de Datos</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/calculadora.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
