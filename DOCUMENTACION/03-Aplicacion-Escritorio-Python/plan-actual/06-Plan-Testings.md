@@ -12,6 +12,8 @@
 - JSON corrupto o esquema inválido se informa sin reemplazar datos existentes.
 - Importar/exportar conserva llamadas, turnos, comentarios e identificadores.
 - Cada cambio invoca el guardado automáticamente sin botón manual.
+- Al cerrar con la X, se intenta guardar el día actual antes de destruir la ventana.
+- Si falla ese guardado final, la ventana permanece abierta y permite reintentar.
 
 ## Windows y rendimiento
 - Ejecutar el paquete de pruebas con `python -m unittest discover -s tests`.

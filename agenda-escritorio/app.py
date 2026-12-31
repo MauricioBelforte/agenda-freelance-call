@@ -31,7 +31,7 @@ class AgendaApp(tk.Tk):
         self._crear_interfaz()
         self._cargar_dia()
         self._actualizar_relojes()
-        self.protocol("WM_DELETE_WINDOW", self.destroy)
+        self.protocol("WM_DELETE_WINDOW", self._al_cerrar)
 
     def _crear_interfaz(self) -> None:
         contenedor = ttk.Frame(self, padding=12)
@@ -237,6 +237,10 @@ class AgendaApp(tk.Tk):
         self.estado_guardado.configure(foreground="#16794b")
         self.reintentar_button.pack_forget()
         return True
+
+    def _al_cerrar(self) -> None:
+        if self._guardar_dia():
+            self.destroy()
 
     def _reintentar_guardado(self) -> None:
         if self._guardar_dia():

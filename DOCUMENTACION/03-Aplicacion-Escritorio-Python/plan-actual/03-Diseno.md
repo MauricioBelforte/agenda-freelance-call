@@ -11,6 +11,7 @@ Tkinter (presentación)
 - Carpeta de datos exclusiva del producto escritorio; un archivo `YYYY-MM-DD.json` por día con `turnos` y `llamadas`.
 - Tras cada alta, edición o eliminación, serializar el día a temporal UTF-8 y reemplazar el archivo destino con `os.replace`.
 - Si la escritura falla, mostrar error y conservar el archivo anterior; no reportar guardado exitoso.
+- Al recibir `WM_DELETE_WINDOW`, intentar guardar el día cargado y destruir la ventana solo tras confirmar el guardado. Si falla, mantenerla abierta para que el usuario pueda reintentar.
 - Leer archivos diarios al navegar y calcular resúmenes mensuales sin servicio activo.
 
 ## Interfaz y zonas horarias

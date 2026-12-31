@@ -8,7 +8,7 @@ Agregar una alternativa Windows autónoma para el cliente actual, conservando fu
 - Edición de hora de inicio, hora de fin y comentario; eliminación y numeración de llamadas.
 - Cálculos diarios y mensuales conforme a las reglas de negocio web.
 - Entradas horarias en Argentina y presentación equivalente de Nueva York con EST/EDT.
-- Guardado automático local por cada modificación y recuperación al reiniciar.
+- Guardado automático local por cada modificación y un último guardado al cerrar la ventana; si falla, no cerrar para permitir reintentar.
 - Importación/exportación JSON como transferencia manual entre productos.
 
 ## Restricciones

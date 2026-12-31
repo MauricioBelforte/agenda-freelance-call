@@ -7,6 +7,8 @@ El proyecto ofrece dos versiones independientes:
 - **Web:** se ejecuta en el navegador y usa el servidor local de respaldo para guardar y sincronizar archivos.
 - **Escritorio para Windows:** aplicación Tkinter que guarda automáticamente archivos JSON diarios, sin servidor residente ni base de datos.
 
+El ejecutable de escritorio listo para descargar está disponible en [Releases de GitHub](https://github.com/MauricioBelforte/agenda-freelance-call/releases/latest).
+
 ## Iniciar la versión web
 
 Ejecutá `iniciar_agenda.bat` en Windows para iniciar el servidor local y abrir la agenda en el navegador.

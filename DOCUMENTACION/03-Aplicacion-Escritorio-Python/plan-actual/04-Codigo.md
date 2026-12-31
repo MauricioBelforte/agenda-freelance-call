@@ -13,4 +13,4 @@ Prototipo funcional implementado como producto independiente de la web. Guarda u
 - `dist/AgendaFreelance.exe`: artefacto de build local; se genera y valida, no se mantiene como fuente versionada.
 
 ## Verificación
-12/12 pruebas unitarias, `compileall`, inicio/cierre de la ventana, build y arranque del ejecutable fueron verificados en Windows. La medición del resumen mensual con 365 fichas indexadas y las 31 del mes cargadas fue de 0,09 s. La aceptación manual de formularios y la ubicación definitiva de datos quedan pendientes de validar con el cliente.
+14/14 pruebas unitarias y `compileall` fueron verificados en Windows. Al cerrar con la X se vuelve a guardar el día; la ventana solo se cierra si el guardado final funciona. El ejecutable para distribución se construye como `dist/AgendaFreelance.exe` con PyInstaller. La medición del resumen mensual con 365 fichas indexadas y las 31 del mes cargadas fue de 0,09 s. La aceptación manual de formularios y la ubicación definitiva de datos quedan pendientes de validar con el cliente.

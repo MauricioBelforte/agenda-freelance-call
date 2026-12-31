@@ -24,3 +24,7 @@ crear_ejecutable.bat
 ```
 
 El ejecutable se genera en `dist\AgendaFreelance.exe`; los datos se escriben en la subcarpeta `data` junto al ejecutable. La web y el escritorio mantienen almacenes separados. Usá las opciones JSON para transferir una copia.
+
+## Descargar una versión publicada
+
+Las versiones listas para usar se publican en [Releases de GitHub](https://github.com/MauricioBelforte/agenda-freelance-call/releases/latest). Descargá `AgendaFreelance.exe` y ejecutalo en Windows; no necesita instalar Python. Los archivos JSON se crearán en una carpeta `data` junto al ejecutable.

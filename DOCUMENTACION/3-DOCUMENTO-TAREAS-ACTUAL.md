@@ -61,6 +61,7 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Crear `agenda-escritorio/` como aplicación Python independiente de la web
 - [x] Implementar registro, edición, cálculos y resúmenes con guardado automático en JSON diarios
 - [x] Empaquetar y verificar el ejecutable Windows sin servidor ni base de datos residente
+- [x] Reintentar el guardado del día al cerrar la ventana y evitar salir si falla
 - [x] Documentar pruebas, límites de intercambio de datos y resultados en el componente 03
 - [ ] Validar con el cliente la interacción completa de formularios y la ubicación definitiva de los datos
 

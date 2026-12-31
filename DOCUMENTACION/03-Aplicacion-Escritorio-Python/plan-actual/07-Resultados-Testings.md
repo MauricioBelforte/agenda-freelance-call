@@ -1,9 +1,10 @@
 # Aplicación de escritorio Python - Resultados actuales
 
 ## Resultado automatizado en Windows
-- `python -m unittest discover -s tests -v`: 12/12 pruebas aprobadas.
+- `python -m unittest discover -s tests -v`: 14/14 pruebas aprobadas, incluyendo el guardado al cerrar y mantener abierta la ventana si falla.
 - `python -m compileall -q agenda-escritorio`: correcto.
 - PyInstaller generó `dist/AgendaFreelance.exe`; el ejecutable inició y la ventana permaneció activa.
+- El cierre con la X ejecuta un último guardado; si falla, conserva la ventana abierta. Ambos casos tienen pruebas unitarias.
 - La ventana Tkinter abrió y cerró correctamente. Las capturas revisadas en tamaño normal y maximizado no mostraron solapamientos.
 - Resumen mensual con 365 fichas indexadas y 31 del mes cargadas: 0,09 s.
 - Prueba adicional leyendo las 365 fichas individualmente: 2,505 s; el criterio vigente mide la consulta mensual, no la lectura total anual.
