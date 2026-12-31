@@ -13,9 +13,12 @@ Tkinter (presentación)
 - Si la escritura falla, mostrar error y conservar el archivo anterior; no reportar guardado exitoso.
 - Al recibir `WM_DELETE_WINDOW`, intentar guardar el día cargado y destruir la ventana solo tras confirmar el guardado. Si falla, mantenerla abierta para que el usuario pueda reintentar.
 - Leer archivos diarios al navegar y calcular resúmenes mensuales sin servicio activo.
+- Guardar la configuración en `data/tarifas.json` mediante la misma escritura atómica; las copias JSON incluyen las tarifas y las copias previas sin ese campo reciben los valores iniciales.
+- Cargar las tarifas al iniciar, pasarlas a los cálculos diarios y mensuales, y volver a renderizar al guardar cambios desde la ventana de configuración.
 
 ## Interfaz y zonas horarias
 La ventana presenta la fecha seleccionada, formulario de llamada/turno, lista numerada de llamadas, acciones para editar/borrar, totales y estado del último guardado. Los horarios se almacenan como hora argentina; `zoneinfo`/`tzdata` calcula el equivalente de Nueva York.
+- El botón de configuración junto al registro en tiempo real edita Audio y Video/Assignment; un cambio no altera la tarifa horaria de turnos.
 
 ## Distribución
 `ejecutar.bat` inicia Python en desarrollo. `crear_ejecutable.bat` produce una build PyInstaller empaquetada y sin consola. Web y escritorio mantienen carpetas de datos separadas.

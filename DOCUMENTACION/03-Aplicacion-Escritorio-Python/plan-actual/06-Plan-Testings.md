@@ -14,6 +14,10 @@
 - Cada cambio invoca el guardado automáticamente sin botón manual.
 - Al cerrar con la X, se intenta guardar el día actual antes de destruir la ventana.
 - Si falla ese guardado final, la ventana permanece abierta y permite reintentar.
+- Guardar/cargar tarifas desde `data/tarifas.json`; aceptar cero y rechazar negativos, infinitos y valores no numéricos.
+- Cambiar la tarifa y verificar el recálculo del día actual y de todos los días del mes.
+- Exportar e importar tarifas junto con días; un backup antiguo sin `tarifas` debe importar los valores iniciales.
+- Un JSON de tarifas inválido debe informarse y no sobrescribir datos válidos; un backup con tarifas inválidas debe rechazarse antes de crear fichas.
 
 ## Windows y rendimiento
 - Ejecutar el paquete de pruebas con `python -m unittest discover -s tests`.

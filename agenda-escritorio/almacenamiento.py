@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 import tempfile
@@ -43,6 +44,43 @@ def validar_dia(datos: object) -> dict:
                 except (KeyError, TypeError, ValueError) as error:
                     raise ValueError(f"Cada {nombre} debe tener horas válidas.") from error
     return {"turnos": turnos, "llamadas": llamadas}
+
+
+def validar_tarifas(tarifas: object = None) -> dict:
+    if tarifas is None:
+        return dict(TARIFAS_INICIALES)
+    if not isinstance(tarifas, dict):
+        raise ValueError("La configuración de tarifas debe ser un objeto JSON.")
+
+    resultado = dict(TARIFAS_INICIALES)
+    for tipo in resultado:
+        if tipo not in tarifas:
+            continue
+        try:
+            valor = float(tarifas[tipo])
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"La tarifa de {tipo} debe ser numérica.") from error
+        if isinstance(tarifas[tipo], bool) or not math.isfinite(valor) or valor < 0:
+            raise ValueError(f"La tarifa de {tipo} debe ser finita y no negativa.")
+        resultado[tipo] = valor
+    return resultado
+
+
+def cargar_tarifas(carpeta: Path = DATA_DIR) -> dict:
+    ruta = carpeta / "tarifas.json"
+    if not ruta.exists():
+        return dict(TARIFAS_INICIALES)
+    try:
+        with ruta.open("r", encoding="utf-8") as archivo:
+            return validar_tarifas(json.load(archivo))
+    except (OSError, json.JSONDecodeError, ValueError) as error:
+        raise ValueError(f"No se pudo cargar tarifas.json: {error}") from error
+
+
+def guardar_tarifas(tarifas: object, carpeta: Path = DATA_DIR) -> dict:
+    validadas = validar_tarifas(tarifas)
+    escribir_json_atomico(carpeta / "tarifas.json", validadas)
+    return validadas
 
 
 def cargar_dia(fecha: str, carpeta: Path = DATA_DIR) -> dict:
@@ -105,7 +143,7 @@ def exportar_base(destino: Path, carpeta: Path = DATA_DIR) -> None:
     dias = {fecha: cargar_dia(fecha, carpeta) for fecha in listar_fechas(carpeta)}
     escribir_json_atomico(
         destino,
-        {"dias": dias, "tarifas": dict(TARIFAS_INICIALES)},
+        {"dias": dias, "tarifas": cargar_tarifas(carpeta)},
     )
 
 
@@ -120,7 +158,9 @@ def importar_base(origen: Path, carpeta: Path = DATA_DIR) -> int:
     if not isinstance(dias, dict):
         raise ValueError("La copia debe incluir un objeto 'dias'.")
 
+    tarifas = validar_tarifas(base.get("tarifas"))
     validados = [(validar_fecha(fecha), validar_dia(datos)) for fecha, datos in dias.items()]
     for fecha, datos in validados:
         guardar_dia(fecha, datos, carpeta)
+    guardar_tarifas(tarifas, carpeta)
     return len(validados)

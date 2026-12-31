@@ -20,6 +20,7 @@ class AgendaApp(tk.Tk):
 
         self.fecha_actual = calculos.ahora_argentina().date()
         self.dia_actual = {"turnos": [], "llamadas": []}
+        self.tarifas = dict(almacenamiento.TARIFAS_INICIALES)
         self.ficha_cargada = False
         self.llamada_en_curso: datetime | None = None
 
@@ -29,6 +30,10 @@ class AgendaApp(tk.Tk):
         self.estado_var = tk.StringVar(value="Los cambios se guardan automáticamente.")
         self.estado_guardado: ttk.Label
         self._crear_interfaz()
+        try:
+            self.tarifas = almacenamiento.cargar_tarifas()
+        except (OSError, ValueError) as error:
+            self._mostrar_error(f"No se pudo cargar la configuración de tarifas: {error}")
         self._cargar_dia()
         self._actualizar_relojes()
         self.protocol("WM_DELETE_WINDOW", self._al_cerrar)
@@ -116,6 +121,9 @@ class AgendaApp(tk.Tk):
             tiempo_real, text="Iniciar llamada", command=self._alternar_tiempo_real
         )
         self.boton_tiempo_real.pack(side="right")
+        ttk.Button(
+            tiempo_real, text="⚙ Tarifas", command=self._configurar_tarifas
+        ).pack(side="right", padx=(0, 6))
 
         barra_acciones = ttk.Frame(contenedor)
         barra_acciones.pack(fill="x", pady=(0, 5))
@@ -250,6 +258,61 @@ class AgendaApp(tk.Tk):
         self.estado_var.set(mensaje)
         self.estado_guardado.configure(foreground="#b42318")
         messagebox.showerror("Agenda Freelance", mensaje, parent=self)
+
+    def _configurar_tarifas(self) -> None:
+        dialogo = tk.Toplevel(self)
+        dialogo.title("Configurar tarifas de llamadas")
+        dialogo.transient(self)
+        dialogo.resizable(False, False)
+        dialogo.grab_set()
+
+        marco = ttk.Frame(dialogo, padding=16)
+        marco.pack(fill="both", expand=True)
+        ttk.Label(
+            marco,
+            text="Assignment comparte la tarifa de Video. Los cambios recalculan los totales.",
+            wraplength=360,
+        ).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 10))
+
+        audio_var = tk.StringVar(value=f"{self.tarifas['audio']:.2f}")
+        video_var = tk.StringVar(value=f"{self.tarifas['video']:.2f}")
+        ttk.Label(marco, text="Audio por minuto ($)").grid(row=1, column=0, sticky="w", pady=4)
+        ttk.Entry(marco, textvariable=audio_var, width=14).grid(row=1, column=1, sticky="ew", pady=4)
+        ttk.Label(marco, text="Video/Assignment por minuto ($)").grid(
+            row=2, column=0, sticky="w", pady=4
+        )
+        ttk.Entry(marco, textvariable=video_var, width=14).grid(
+            row=2, column=1, sticky="ew", pady=4
+        )
+        ttk.Label(
+            marco,
+            text="La tarifa de los turnos por hora no se modifica aquí.",
+        ).grid(row=3, column=0, columnspan=2, sticky="w", pady=(8, 4))
+
+        def guardar() -> None:
+            try:
+                tarifas = almacenamiento.validar_tarifas({
+                    "audio": audio_var.get().strip().replace(",", "."),
+                    "video": video_var.get().strip().replace(",", "."),
+                    "hora": self.tarifas["hora"],
+                })
+                self.tarifas = almacenamiento.guardar_tarifas(tarifas)
+            except (OSError, ValueError) as error:
+                messagebox.showerror(
+                    "Tarifas inválidas", str(error), parent=dialogo
+                )
+                return
+
+            dialogo.destroy()
+            self._renderizar()
+            self.estado_var.set("Tarifas guardadas; los cálculos se actualizaron.")
+            self.estado_guardado.configure(foreground="#16794b")
+
+        acciones = ttk.Frame(marco)
+        acciones.grid(row=4, column=0, columnspan=2, sticky="e", pady=(8, 0))
+        ttk.Button(acciones, text="Cancelar", command=dialogo.destroy).pack(side="left", padx=4)
+        ttk.Button(acciones, text="Guardar tarifas", command=guardar).pack(side="left")
+        marco.columnconfigure(1, weight=1)
 
     def _agregar_llamada(self) -> None:
         try:
@@ -423,6 +486,7 @@ class AgendaApp(tk.Tk):
             return
         try:
             almacenamiento.importar_base(Path(origen))
+            self.tarifas = almacenamiento.cargar_tarifas()
         except (OSError, ValueError) as error:
             self._mostrar_error(f"No se pudo importar la copia: {error}")
             return
@@ -433,7 +497,7 @@ class AgendaApp(tk.Tk):
         for item in self.tabla.get_children():
             self.tabla.delete(item)
 
-        resumen = calculos.calcular_totales_dia(self.dia_actual)
+        resumen = calculos.calcular_totales_dia(self.dia_actual, self.tarifas)
         detalles = {llamada["id"]: llamada for llamada in resumen["llamadas_detalle"]}
         llamadas_ordenadas = sorted(
             self.dia_actual["llamadas"], key=lambda llamada: llamada["inicio"]
@@ -453,7 +517,7 @@ class AgendaApp(tk.Tk):
                     f"{horas:.1f} h",
                     f"{horas:.1f} h",
                     "Turno por hora",
-                    f"${horas * 7.5:.2f}",
+                    f"${horas * self.tarifas['hora']:.2f}",
                 )
             ))
 
@@ -502,7 +566,7 @@ class AgendaApp(tk.Tk):
                 return
             if dia["turnos"] or dia["llamadas"]:
                 dias_activos += 1
-            calculos_dia = calculos.calcular_totales_dia(dia)
+            calculos_dia = calculos.calcular_totales_dia(dia, self.tarifas)
             total += calculos_dia["total_dia"]
             horas_turnos += calculos_dia["horas_turnos"]
             llamadas += len(dia["llamadas"])

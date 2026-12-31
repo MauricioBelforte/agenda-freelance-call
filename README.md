@@ -7,6 +7,8 @@ El proyecto ofrece dos versiones independientes:
 - **Web:** se ejecuta en el navegador y usa el servidor local de respaldo para guardar y sincronizar archivos.
 - **Escritorio para Windows:** aplicación Tkinter que guarda automáticamente archivos JSON diarios, sin servidor residente ni base de datos.
 
+Las tarifas por minuto de Audio y Video/Assignment se pueden configurar en ambas versiones; los cálculos diarios y mensuales se actualizan al guardar. Assignment comparte la tarifa de Video.
+
 El ejecutable de escritorio listo para descargar está disponible en [Releases de GitHub](https://github.com/MauricioBelforte/agenda-freelance-call/releases/latest).
 
 ## Iniciar la versión web

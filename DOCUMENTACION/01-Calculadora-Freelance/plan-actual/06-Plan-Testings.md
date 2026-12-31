@@ -13,6 +13,14 @@
 
 Este plan detalla los escenarios de prueba unitaria y de integración diseñados para identificar bugs y fallos de cálculo antes de cualquier validación manual por parte del usuario.
 
+## 4. Tarifas configurables y presentación adaptable
+- **Test C3 — Cálculo con tarifas nuevas**: Audio a \$0.20 y Video/Assignment a \$0.30; tres llamadas de 10 minutos deben sumar \$8.00.
+- **Test D4 — Persistencia y validación**: Guardar tarifa cero debe conservarla; una tarifa negativa debe rechazarse sin alterar la configuración previa.
+- **Test D4 — Recalculo mensual**: Los días ya guardados deben reflejar las tarifas actuales al consultar el resumen mensual.
+- **Test D5 — Backup inválido**: Rechazar la importación de tarifas negativas sin reemplazar los días ni la configuración vigentes.
+- **Test E10 — Formulario de tarifas**: El engranaje abre los valores persistidos; Cancelar no modifica datos; Guardar actualiza etiquetas, totales diarios y mensuales.
+- **Test E11 — Tabla responsive**: En 360, 768, 1024 y 1280 px, verificar ausencia de scroll horizontal, etiquetas de celda y acciones accesibles; los comentarios no deben truncarse.
+
 ## 1. Escenarios de Pruebas Unitarias (`js/calculadora.js`)
 
 ### Escenario A: Cálculo de minutos de llamada (Regla de Redondeo Especial)

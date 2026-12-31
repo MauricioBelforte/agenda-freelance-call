@@ -17,6 +17,8 @@ El freelance necesita una herramienta confiable para registrar sus horas y llama
 - Navegación diaria mediante selector de fecha.
 - Persistencia automática en `localStorage` y sincronización con el servidor local de respaldo, con estado visible.
 - Herramientas de copia de seguridad (Exportación/Importación en JSON).
+- Tarifas configurables de Audio y Video/Assignment, con guardado automático en `localStorage` y respaldo en las copias JSON.
+- Recalcular automáticamente los subtotales diarios e históricos mensuales al cambiar una tarifa; Assignment utiliza la tarifa de Video. La tarifa por hora de turnos no se configura aquí.
 
 ## 4. Restricciones
 - La aplicación debe ser autocontenida (HTML, CSS, JS) para ser portable y liviana.

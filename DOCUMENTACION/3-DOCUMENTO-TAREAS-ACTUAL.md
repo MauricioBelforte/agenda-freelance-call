@@ -80,3 +80,11 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Publicar la Release `v1.0.0` con `AgendaFreelance.exe` y notas de instalación/datos
 - [x] Verificar descarga pública, tamaño y SHA-256 del ejecutable
 - [x] Documentar la publicación y mantener visible la validación manual pendiente
+
+## Fase 12: Tarifas configurables y tabla adaptable
+- [x] Agregar configuración validada de Audio y Video/Assignment en la versión web
+- [x] Persistir tarifas de escritorio en JSON atómico e incluirlas en importación/exportación
+- [x] Recalcular automáticamente los resúmenes diarios y mensuales en ambas versiones
+- [x] Completar el diseño de tarjetas responsive para actividades y lectura de comentarios
+- [x] Ejecutar las suites web y escritorio y generar el ejecutable `v1.1.0`
+- [ ] Publicar la Release pública `v1.1.0` después de la confirmación del usuario

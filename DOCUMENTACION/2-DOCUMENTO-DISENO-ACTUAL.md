@@ -23,6 +23,16 @@ La aplicación se implementa como una Single Page Application (SPA) modular estr
 - `guardarDia` persiste primero en `localStorage` y luego envía el JSON al servidor usando una solicitud de vida extendida (`keepalive`); la respuesta del endpoint se valida antes de informar respaldo exitoso.
 - Si falla el respaldo, el día queda en `pendientesServidor` junto con la copia local. Al iniciar o navegar, esa versión se reenvía antes de aceptar la remota, evitando perder cambios no sincronizados.
 
+### Configuración de tarifas
+- El panel de llamada en tiempo real presenta un engranaje que abre el formulario de tarifas por minuto de Audio y Video/Assignment. Ambos tipos comparten la tarifa de Video, como en el cálculo existente.
+- La capa de datos valida y persiste las tarifas; la interfaz vuelve a calcular el resumen del día y del mes después de cada guardado. Assignment mantiene la compatibilidad con su tarifa previa.
+- La web conserva tarifas en `localStorage` y las incluye en importación/exportación JSON. El escritorio guarda `data/tarifas.json` mediante escritura atómica y transfiere la configuración con los backups JSON.
+- El monto por hora de los turnos se conserva sin cambios y no se edita desde este formulario.
+
+### Tabla adaptable de actividades
+- La tabla ocupa el ancho completo debajo de los paneles de registro y resumen, y las herramientas de datos aparecen al final.
+- En viewports de hasta 1200 px, cada actividad se representa como una tarjeta con etiquetas por campo, comentarios completos y acciones visibles, evitando el scroll horizontal.
+
 ---
 
 ## Flujos y Algoritmos Clave
@@ -114,6 +124,7 @@ El usuario recibe un indicador del guardado: sincronizado con servidor o guardad
 - Se recomienda Tkinter (incluido con Python) y JSON por día con escritura atómica. Esto evita servidor residente y base de datos administrada, adecuados para un solo usuario local.
 - El ejecutable Windows se empaqueta con PyInstaller y se distribuye en [GitHub Releases](https://github.com/MauricioBelforte/agenda-freelance-call/releases/latest); incluye la dependencia de zona horaria `tzdata`, pero no los datos del cliente. Cada producto conserva sus datos y se intercambian mediante copias JSON.
 - La versión `v1.0.0` publica `AgendaFreelance.exe`; la carpeta `data` debe conservarse junto al ejecutable para mantener las fichas diarias.
+- La versión de escritorio mantiene las tarifas en `data/tarifas.json`, las carga al iniciar y las aplica a los resúmenes diario y mensual. La próxima versión funcional es `v1.1.0`; su publicación queda pendiente de confirmación.
 
 ### Zona Horaria
 - El servidor usa `Argentina Standard Time` (UTC-3)

@@ -17,6 +17,12 @@ const elLiveTimerPanel = document.getElementById('live-timer-panel');
 const elLiveTimerClock = document.getElementById('live-timer-clock');
 const elLiveTimerStart = document.getElementById('live-timer-start-time');
 const elLiveCallComment = document.getElementById('live-call-comment');
+const elBtnRateSettings = document.getElementById('btn-rate-settings');
+const elRateSettingsDialog = document.getElementById('rate-settings-dialog');
+const elRateSettingsForm = document.getElementById('rate-settings-form');
+const elRateAudioInput = document.getElementById('rate-audio');
+const elRateVideoInput = document.getElementById('rate-video');
+const elRateSettingsStatus = document.getElementById('rate-settings-status');
 
 const elManualTabs = document.getElementById('manual-tabs');
 const elFormManualCall = document.getElementById('form-manual-call');
@@ -384,6 +390,14 @@ function registrarEventListeners() {
   elBtnExport.addEventListener('click', ejecutarExportarDatos);
   elImportFile.addEventListener('change', ejecutarImportarDatos);
   elBtnResetDb.addEventListener('click', ejecutarReiniciarBaseDatos);
+  elBtnRateSettings.addEventListener('click', abrirConfiguracionTarifas);
+  document.getElementById('btn-close-rate-settings').addEventListener('click', () => {
+    elRateSettingsDialog.close();
+  });
+  document.getElementById('btn-cancel-rate-settings').addEventListener('click', () => {
+    elRateSettingsDialog.close();
+  });
+  elRateSettingsForm.addEventListener('submit', guardarConfiguracionTarifas);
 }
 
 // --- LÓGICA DE REGISTRO EN TIEMPO REAL ---
@@ -533,6 +547,7 @@ function cargarDatosDiaActual() {
   const db = window.cargarBaseDatos();
   const tarifas = db.tarifas;
 
+  actualizarEtiquetasTarifas(tarifas);
   const totales = window.calcularTotalesDia(dia, tarifas);
 
   elDayTotalValue.textContent = totales.totalDia.toFixed(2);
@@ -544,6 +559,40 @@ function cargarDatosDiaActual() {
   elDayCallsInShift.textContent = `${minLlamadasEnTurno} min (Cubierto por tarifa fija)`;
 
   renderizarTablaActividades(totales.llamadasDetalle, dia.turnos);
+}
+
+function actualizarEtiquetasTarifas(tarifas) {
+  document.querySelectorAll('[data-call-rate]').forEach(etiqueta => {
+    etiqueta.textContent = Number(tarifas[etiqueta.dataset.callRate]).toFixed(2);
+  });
+}
+
+function abrirConfiguracionTarifas() {
+  const tarifas = window.obtenerTarifas();
+  elRateAudioInput.value = tarifas.audio.toFixed(2);
+  elRateVideoInput.value = tarifas.video.toFixed(2);
+  elRateSettingsStatus.textContent = '';
+  elRateSettingsDialog.showModal();
+}
+
+function guardarConfiguracionTarifas(evento) {
+  evento.preventDefault();
+  if (!elRateSettingsForm.reportValidity()) return;
+
+  try {
+    window.guardarTarifas({
+      audio: Number(elRateAudioInput.value),
+      video: Number(elRateVideoInput.value)
+    });
+  } catch (error) {
+    elRateSettingsStatus.textContent = `No se pudieron guardar las tarifas: ${error.message}`;
+    return;
+  }
+
+  elRateSettingsDialog.close();
+  cargarDatosDiaActual();
+  cargarResumenMensual();
+  mostrarToast('Tarifas guardadas; los cálculos se actualizaron.', 'success');
 }
 
 function renderizarTablaActividades(llamadasDetalle, turnos) {
@@ -614,12 +663,15 @@ function renderizarTablaActividades(llamadasDetalle, turnos) {
 
   actividades.forEach(act => {
     const row = document.createElement('tr');
+    row.className = 'activity-row';
     row.dataset.recordId = act.id;
     const numero = document.createElement('td');
+    numero.dataset.label = 'N.º';
     numero.textContent = act.numero ? String(act.numero) : '—';
     row.appendChild(numero);
 
     const actividad = document.createElement('td');
+    actividad.dataset.label = 'Actividad';
     const badge = document.createElement('span');
     const tipoBadge = act.tipoActividad === 'turno' ? 'turno' : act.tipoLlamada || 'audio';
     badge.className = `badge ${tipoBadge}`;
@@ -629,24 +681,22 @@ function renderizarTablaActividades(llamadasDetalle, turnos) {
     actividad.appendChild(badge);
     row.appendChild(actividad);
 
-    row.appendChild(crearCeldaHora(act.inicio, act.tipoActividad === 'llamada'));
-    row.appendChild(crearCeldaHora(act.fin, act.tipoActividad === 'llamada'));
-    row.appendChild(crearCelda(act.duracionReal));
-    row.appendChild(crearCelda(act.duracionPagada));
-    const comentario = crearCelda(act.comentario);
-    comentario.style.maxWidth = '200px';
-    comentario.style.overflow = 'hidden';
-    comentario.style.textOverflow = 'ellipsis';
-    comentario.style.whiteSpace = 'nowrap';
+    row.appendChild(crearCeldaHora(act.inicio, act.tipoActividad === 'llamada', 'Inicio'));
+    row.appendChild(crearCeldaHora(act.fin, act.tipoActividad === 'llamada', 'Fin'));
+    row.appendChild(crearCelda(act.duracionReal, 'Duración real'));
+    row.appendChild(crearCelda(act.duracionPagada, 'Duración pagada'));
+    const comentario = crearCelda(act.comentario, 'Comentario');
+    comentario.classList.add('activity-comment');
     comentario.title = act.comentario;
     row.appendChild(comentario);
 
-    const subtotal = crearCelda(`$${act.subtotal.toFixed(2)}`);
+    const subtotal = crearCelda(`$${act.subtotal.toFixed(2)}`, 'Subtotal');
     subtotal.style.fontWeight = '700';
     subtotal.style.color = 'hsl(var(--text-primary))';
     row.appendChild(subtotal);
 
     const acciones = document.createElement('td');
+    acciones.dataset.label = 'Acciones';
     acciones.style.textAlign = 'center';
     const grupoAcciones = document.createElement('div');
     grupoAcciones.className = 'row-actions';
@@ -663,14 +713,16 @@ function renderizarTablaActividades(llamadasDetalle, turnos) {
   });
 }
 
-function crearCelda(texto) {
+function crearCelda(texto, etiqueta) {
   const celda = document.createElement('td');
+  if (etiqueta) celda.dataset.label = etiqueta;
   celda.textContent = texto == null ? '' : String(texto);
   return celda;
 }
 
-function crearCeldaHora(hora, esLlamada) {
+function crearCeldaHora(hora, esLlamada, etiqueta) {
   const celda = document.createElement('td');
+  celda.dataset.label = etiqueta;
   const contenedor = document.createElement('div');
   contenedor.className = 'call-time';
   const valorArgentina = document.createElement('span');
@@ -716,9 +768,11 @@ function editarLlamada(id) {
     .sort((a, b) => a.inicio.localeCompare(b.inicio))
     .findIndex(registro => registro.id === id) + 1;
   const fila = document.createElement('tr');
-  fila.appendChild(crearCelda(String(numero)));
+  fila.className = 'activity-row';
+  fila.appendChild(crearCelda(String(numero), 'N.º'));
 
   const actividad = document.createElement('td');
+  actividad.dataset.label = 'Actividad';
   actividad.textContent = `Editar llamada ${llamada.tipo || 'audio'}`;
   fila.appendChild(actividad);
 
@@ -726,18 +780,19 @@ function editarLlamada(id) {
   inicio.step = '1';
   const fin = crearCampoEdicion('time', 'fin', normalizarHora(llamada.fin), 'Hora de fin en Argentina');
   fin.step = '1';
-  fila.appendChild(crearCeldaConControl(inicio));
-  fila.appendChild(crearCeldaConControl(fin));
-  fila.appendChild(crearCelda('Se recalcula al guardar'));
-  fila.appendChild(crearCelda('Se recalcula al guardar'));
+  fila.appendChild(crearCeldaConControl(inicio, 'Inicio'));
+  fila.appendChild(crearCeldaConControl(fin, 'Fin'));
+  fila.appendChild(crearCelda('Se recalcula al guardar', 'Duración real'));
+  fila.appendChild(crearCelda('Se recalcula al guardar', 'Duración pagada'));
 
   const comentario = crearCampoEdicion('text', 'comentario', llamada.comentario || '', 'Comentario de la llamada');
-  const celdaComentario = crearCeldaConControl(comentario);
+  const celdaComentario = crearCeldaConControl(comentario, 'Comentario');
   celdaComentario.colSpan = 1;
   fila.appendChild(celdaComentario);
-  fila.appendChild(crearCelda('—'));
+  fila.appendChild(crearCelda('—', 'Subtotal'));
 
   const celdaAcciones = document.createElement('td');
+  celdaAcciones.dataset.label = 'Acciones';
   const grupoAcciones = document.createElement('div');
   grupoAcciones.className = 'row-actions';
   grupoAcciones.appendChild(crearBotonAccion('fa-check', 'Guardar edición', 'save', () => {
@@ -763,8 +818,9 @@ function crearCampoEdicion(tipo, nombre, valor, etiqueta) {
   return campo;
 }
 
-function crearCeldaConControl(control) {
+function crearCeldaConControl(control, etiqueta) {
   const celda = document.createElement('td');
+  celda.dataset.label = etiqueta;
   celda.appendChild(control);
   return celda;
 }

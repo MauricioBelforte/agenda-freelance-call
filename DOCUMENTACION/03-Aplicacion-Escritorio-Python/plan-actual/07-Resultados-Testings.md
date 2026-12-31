@@ -1,5 +1,12 @@
 # Aplicación de escritorio Python - Resultados actuales
 
+## Tarifas configurables y build `v1.1.0` (2026-12-31)
+- `python -m unittest discover -s tests -v`: 21/21 pruebas aprobadas, incluyendo persistencia atómica, corrupción de tarifas, cero, rechazo de valores inválidos, importación/exportación y compatibilidad con backups anteriores.
+- `python -m compileall -q app.py almacenamiento.py calculos.py tests`: correcto; Pylance no encontró errores de sintaxis en los archivos Python modificados.
+- PyInstaller generó `dist/AgendaFreelance.exe`; el proceso permaneció activo durante la comprobación de inicio.
+- Ejecutable: 10.913.573 bytes. SHA-256: `12C6C3BEC153CC88AC9167DB6FB42C2231AF250EAA47DC6235910DCAF42B40E3`.
+- La Release pública `v1.1.0` queda pendiente de confirmación; `v1.0.0` sigue siendo la última Release pública.
+
 ## Resultado automatizado en Windows
 - `python -m unittest discover -s tests -v`: 14/14 pruebas aprobadas, incluyendo el guardado al cerrar y mantener abierta la ventana si falla.
 - `python -m compileall -q agenda-escritorio`: correcto.

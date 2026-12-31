@@ -219,6 +219,24 @@
         }
       },
       {
+        name: "Test C3: Tarifas configurables recalculan audio, video y assignment",
+        desc: "Con Audio a $0.20 y Video/Assignment a $0.30, el total de tres llamadas de 10 minutos debe ser $8.00.",
+        run: () => {
+          const dia = {
+            turnos: [],
+            llamadas: [
+              { inicio: "09:00:00", fin: "09:10:00", tipo: "audio" },
+              { inicio: "10:00:00", fin: "10:10:00", tipo: "video" },
+              { inicio: "11:00:00", fin: "11:10:00", tipo: "assignment" }
+            ]
+          };
+          const res = calcularTotalesDia(dia, { audio: 0.20, video: 0.30, hora: 7.5 });
+          if (Number(res.totalDia.toFixed(2)) !== 8) {
+            throw new Error(`Esperado 8.00, obtenido ${res.totalDia.toFixed(2)}`);
+          }
+        }
+      },
+      {
         name: "Test D1: Persistir una sincronización pendiente al fallar el servidor",
         desc: "Una llamada guardada localmente debe quedar marcada para reintentar el respaldo remoto.",
         run: async () => {
@@ -328,6 +346,88 @@
             if (db.dias[fecha]?.llamadas?.[0]?.id !== 'test-d3') throw new Error('Se reemplazó la copia local.');
           } finally {
             window.fetch = fetchOriginal;
+            if (copiaOriginal === null) localStorage.removeItem(storageKey);
+            else localStorage.setItem(storageKey, copiaOriginal);
+          }
+        }
+      },
+      {
+        name: "Test D4: Persistir tarifas y aceptar tarifa cero sin modificar ante un valor inválido",
+        desc: "Las tarifas se guardan en localStorage; cero es válido y un valor negativo se rechaza sin sobrescribir la configuración.",
+        run: () => {
+          const storageKey = 'agenda_freelance_db';
+          const copiaOriginal = localStorage.getItem(storageKey);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify({
+              dias: {
+                '2099-02-24': {
+                  turnos: [],
+                  llamadas: [
+                    { id: 'rate-audio', inicio: '09:00', fin: '09:10', tipo: 'audio' },
+                    { id: 'rate-video', inicio: '10:00', fin: '10:10', tipo: 'video' },
+                    { id: 'rate-assignment', inicio: '11:00', fin: '11:10', tipo: 'assignment' }
+                  ]
+                }
+              },
+              pendientesServidor: {},
+              tarifas: { audio: 0.13, video: 0.17, hora: 7.5 }
+            }));
+            window.guardarTarifas({ audio: 0, video: 0.31 });
+            const guardadas = window.obtenerTarifas();
+            if (guardadas.audio !== 0 || guardadas.video !== 0.31) {
+              throw new Error('No se conservaron las tarifas ingresadas.');
+            }
+
+            let rechazada = false;
+            try {
+              window.guardarTarifas({ audio: -0.01, video: 0.4 });
+            } catch (_error) {
+              rechazada = true;
+            }
+            if (!rechazada) throw new Error('Se aceptó una tarifa negativa.');
+            if (window.obtenerTarifas().audio !== 0) {
+              throw new Error('La configuración previa cambió después del error.');
+            }
+            const resumen = window.obtenerResumenMes('2099-02', window.calcularTotalesDia);
+            if (Number(resumen.granTotal.toFixed(2)) !== 6.2) {
+              throw new Error(`El resumen mensual no recalculó con las nuevas tarifas: ${resumen.granTotal.toFixed(2)}`);
+            }
+          } finally {
+            if (copiaOriginal === null) localStorage.removeItem(storageKey);
+            else localStorage.setItem(storageKey, copiaOriginal);
+          }
+        }
+      },
+      {
+        name: "Test D5: Rechazar backup con tarifas inválidas sin reemplazar la base actual",
+        desc: "Una importación con tarifa negativa se rechaza y conserva los días y las tarifas previas.",
+        run: () => {
+          const storageKey = 'agenda_freelance_db';
+          const copiaOriginal = localStorage.getItem(storageKey);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify({
+              dias: {
+                '2099-02-24': {
+                  turnos: [],
+                  llamadas: [{ id: 'preservada', inicio: '09:00', fin: '09:10', tipo: 'audio' }]
+                }
+              },
+              pendientesServidor: {},
+              tarifas: { audio: 0.13, video: 0.17, hora: 7.5 }
+            }));
+            const importada = window.importarDatos(JSON.stringify({
+              dias: {},
+              tarifas: { audio: -1, video: 0.17, hora: 7.5 }
+            }));
+            if (importada) throw new Error('Se aceptó una configuración de tarifas inválida.');
+            const actual = window.cargarBaseDatos();
+            if (actual.dias['2099-02-24']?.llamadas?.[0]?.id !== 'preservada') {
+              throw new Error('La importación reemplazó los datos actuales.');
+            }
+            if (actual.tarifas.audio !== 0.13) {
+              throw new Error('La importación reemplazó las tarifas actuales.');
+            }
+          } finally {
             if (copiaOriginal === null) localStorage.removeItem(storageKey);
             else localStorage.setItem(storageKey, copiaOriginal);
           }

@@ -8,6 +8,13 @@
 - [x] Mostrar el resultado real del guardado local y del respaldo del servidor
 - [x] Validar las pruebas nuevas y documentar sus resultados
 
+## Mejora: tarifas y visualización adaptable
+- [x] Configurar por separado las tarifas de Audio y Video/Assignment desde el panel en tiempo real
+- [x] Persistir tarifas en localStorage e incluirlas en backups JSON
+- [x] Recalcular resúmenes diario y mensual al guardar, admitiendo tarifa cero y rechazando valores inválidos
+- [x] Completar etiquetas de columnas, comentarios completos y tarjetas responsive sin desbordamiento horizontal
+- [x] Ejecutar y documentar pruebas de tarifas y regresión responsive
+
 Este checklist es específico del componente y detalla el avance detallado de las tareas técnicas.
 
 ## Tareas de Desarrollo

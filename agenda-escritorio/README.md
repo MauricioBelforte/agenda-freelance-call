@@ -1,6 +1,6 @@
 # Agenda Freelance para Windows
 
-Versión de escritorio paralela a la aplicación web. No inicia un servidor y guarda cada día en `data\AAAA-MM-DD.json` dentro de la carpeta de la aplicación.
+Versión de escritorio paralela a la aplicación web. No inicia un servidor y guarda cada día en `data\AAAA-MM-DD.json` dentro de la carpeta de la aplicación. Las tarifas configurables se guardan en `data\tarifas.json`; Assignment comparte la tarifa de Video.
 
 ## Ejecución durante el desarrollo
 

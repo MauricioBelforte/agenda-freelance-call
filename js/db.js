@@ -30,7 +30,12 @@ function cargarBaseDatos() {
     if (!db.pendientesServidor || typeof db.pendientesServidor !== 'object' || Array.isArray(db.pendientesServidor)) {
       db.pendientesServidor = {};
     }
-    if (!db.tarifas) db.tarifas = { ...ESTADO_INICIAL.tarifas };
+    try {
+      db.tarifas = normalizarTarifas(db.tarifas);
+    } catch (error) {
+      console.error('Las tarifas guardadas son inválidas; se usarán los valores iniciales.', error);
+      db.tarifas = { ...ESTADO_INICIAL.tarifas };
+    }
     return db;
   } catch (e) {
     console.error("Error al cargar localStorage, se inicializa limpia", e);
@@ -95,14 +100,42 @@ function obtenerTarifas() {
   return cargarBaseDatos().tarifas;
 }
 
+function normalizarTarifas(tarifas) {
+  if (tarifas != null && (typeof tarifas !== 'object' || Array.isArray(tarifas))) {
+    throw new TypeError('Las tarifas deben ser un objeto.');
+  }
+
+  const resultado = { ...ESTADO_INICIAL.tarifas };
+  Object.keys(resultado).forEach(tipo => {
+    if (tarifas?.[tipo] === undefined) return;
+    const valor = tarifas[tipo];
+    if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < 0) {
+      throw new RangeError(`La tarifa de ${tipo} debe ser un número finito no negativo.`);
+    }
+    resultado[tipo] = valor;
+  });
+  return resultado;
+}
+
 function guardarTarifas(nuevasTarifas) {
   const db = cargarBaseDatos();
+  if (!nuevasTarifas || typeof nuevasTarifas !== 'object') {
+    throw new TypeError('Se deben indicar las tarifas de llamadas.');
+  }
+  const audio = Number(nuevasTarifas.audio);
+  const video = Number(nuevasTarifas.video);
+  if (!Number.isFinite(audio) || audio < 0 || !Number.isFinite(video) || video < 0) {
+    throw new RangeError('Las tarifas deben ser números finitos no negativos.');
+  }
   db.tarifas = {
-    audio: parseFloat(nuevasTarifas.audio) || ESTADO_INICIAL.tarifas.audio,
-    video: parseFloat(nuevasTarifas.video) || ESTADO_INICIAL.tarifas.video,
-    hora: parseFloat(nuevasTarifas.hora) || ESTADO_INICIAL.tarifas.hora
+    ...db.tarifas,
+    audio,
+    video
   };
-  guardarBaseDatos(db);
+  if (!guardarBaseDatos(db)) {
+    throw new Error('No se pudieron guardar las tarifas en el navegador.');
+  }
+  return db.tarifas;
 }
 
 function obtenerResumenMes(anioMes, calcularTotalesDiaFn) {
@@ -156,7 +189,7 @@ function importarDatos(jsonString) {
     const dbValida = {
       dias: importado.dias,
       pendientesServidor: Object.fromEntries(Object.keys(importado.dias).map(fecha => [fecha, true])),
-      tarifas: importado.tarifas || { ...ESTADO_INICIAL.tarifas }
+      tarifas: normalizarTarifas(importado.tarifas)
     };
     
     if (!guardarBaseDatos(dbValida)) return false;

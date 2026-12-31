@@ -272,6 +272,11 @@ main {
   min-width: 0;
 }
 
+.full-width-panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
 @media (max-width: 1024px) {
   main {
     grid-template-columns: minmax(0, 1fr);
@@ -314,6 +319,126 @@ main {
 
 .panel-title i {
   color: hsl(var(--accent-purple));
+}
+
+.panel-heading-with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel-heading-with-action .panel-title {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.settings-icon-button {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: hsl(var(--text-secondary));
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.settings-icon-button:hover {
+  color: hsl(var(--accent-cyan));
+  border-color: hsla(184, 100%, 50%, 0.35);
+  background: hsla(184, 100%, 50%, 0.1);
+}
+
+.rate-settings-dialog {
+  width: min(440px, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: hsl(var(--bg-secondary));
+  color: hsl(var(--text-primary));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.rate-settings-dialog::backdrop {
+  background: rgba(5, 4, 10, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.rate-settings-header,
+.rate-settings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rate-settings-header {
+  margin-bottom: 0.75rem;
+}
+
+.rate-settings-header h2 {
+  font-size: 1.2rem;
+}
+
+.rate-settings-dialog form > p {
+  color: hsl(var(--text-secondary));
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.rate-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  color: hsl(var(--text-secondary));
+}
+
+.rate-field small {
+  display: block;
+  color: hsl(var(--text-muted));
+}
+
+.rate-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: hsl(var(--text-primary));
+}
+
+.rate-input-wrap input {
+  width: 110px;
+  padding: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  color: hsl(var(--text-primary));
+  font: inherit;
+}
+
+.rate-settings-dialog form > .rate-settings-note {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+}
+
+.rate-settings-status {
+  min-height: 1.25rem;
+  color: hsl(var(--accent-danger)) !important;
+}
+
+.rate-settings-actions {
+  justify-content: flex-end;
 }
 
 /* Panel Operativo - Registro en Vivo */
@@ -535,16 +660,36 @@ main {
 
 table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   text-align: left;
   font-size: 0.88rem;
 }
 
+th:nth-child(1),
+td:nth-child(1) { width: 4%; }
+th:nth-child(2),
+td:nth-child(2) { width: 12%; }
+th:nth-child(3),
+td:nth-child(3),
+th:nth-child(4),
+td:nth-child(4) { width: 17%; }
+th:nth-child(5),
+td:nth-child(5) { width: 9%; }
+th:nth-child(6),
+td:nth-child(6) { width: 10%; }
+th:nth-child(7),
+td:nth-child(7) { width: 17%; }
+th:nth-child(8),
+td:nth-child(8) { width: 7%; }
+th:nth-child(9),
+td:nth-child(9) { width: 7%; }
+
 th {
   background: rgba(0, 0, 0, 0.25);
   color: hsl(var(--text-secondary));
   font-weight: 600;
-  padding: 1rem;
+  padding: 0.75rem 0.5rem;
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.5px;
@@ -552,9 +697,10 @@ th {
 }
 
 td {
-  padding: 1rem;
+  padding: 0.75rem 0.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   color: hsl(var(--text-secondary));
+  overflow-wrap: anywhere;
 }
 
 tr:hover td {
@@ -641,12 +787,18 @@ tr:hover td {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .call-time-secondary {
   color: hsl(var(--text-muted));
   font-size: 0.72rem;
+}
+
+.activity-comment {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .row-edit-input {
@@ -668,6 +820,98 @@ tr:hover td {
   border-radius: 8px;
   padding: 0.5rem;
   font: inherit;
+}
+
+@media (max-width: 1200px) {
+  .table-responsive {
+    overflow: visible;
+    border: 0;
+    margin-top: 1rem;
+  }
+
+  .table-responsive table,
+  .table-responsive tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .table-responsive thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .table-responsive tbody tr.activity-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.14);
+  }
+
+  .table-responsive tbody tr.activity-row td {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0.35rem 0.4rem;
+    border: 0;
+  }
+
+  .table-responsive tbody tr.activity-row td::before {
+    content: attr(data-label);
+    margin-bottom: 0.25rem;
+    color: hsl(var(--text-muted));
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .table-responsive tbody tr.activity-row td[data-label="Comentario"],
+  .table-responsive tbody tr.activity-row td[data-label="Acciones"] {
+    grid-column: 1 / -1;
+  }
+
+  .table-responsive tbody tr:not(.activity-row) {
+    display: block;
+  }
+
+  .table-responsive tbody tr:not(.activity-row) td {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+
+  .table-responsive tbody tr:not(.activity-row) td::before {
+    content: none;
+  }
+
+  .activity-comment {
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .row-actions {
+    gap: 0.75rem;
+  }
+
+  .row-edit-input,
+  .row-edit-comment {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .save-status {

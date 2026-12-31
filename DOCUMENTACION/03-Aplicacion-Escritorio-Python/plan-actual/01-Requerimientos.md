@@ -10,6 +10,8 @@ Agregar una alternativa Windows autónoma para el cliente actual, conservando fu
 - Entradas horarias en Argentina y presentación equivalente de Nueva York con EST/EDT.
 - Guardado automático local por cada modificación y un último guardado al cerrar la ventana; si falla, no cerrar para permitir reintentar.
 - Importación/exportación JSON como transferencia manual entre productos.
+- Configurar las tarifas por minuto de Audio y Video/Assignment, persistirlas localmente y actualizar los resúmenes diarios y mensuales; Assignment comparte la tarifa de Video.
+- Mantener compatibilidad con copias previas sin configuración de tarifas. La tarifa por hora de turnos no se modifica desde el formulario de llamadas.
 
 ## Restricciones
 - Ejecutar sin servidor web, motor de base de datos o conexión a internet.

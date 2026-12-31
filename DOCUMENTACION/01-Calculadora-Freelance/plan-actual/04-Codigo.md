@@ -10,7 +10,10 @@ Los cambios sin confirmar se rastrean por fecha mediante `pendientesServidor`. U
 - `js/app.js`: Controlador de eventos de UI, reloj digital, cronómetro y renderizado.
 - `index.html`: Estructura HTML5 de la SPA.
 - `css/app.css`: Estilos premium con glassmorphism y neón.
-- `tests.html`: Suite de 15 pruebas automatizadas de cálculo y sincronización.
+- `tests.html`: Suite de 18 pruebas automatizadas de cálculo, sincronización y tarifas.
+- `js/db.js`: Valida y persiste tarifas no negativas de Audio y Video; conserva el monto por hora y exporta/importa la configuración.
+- `index.html` / `js/app.js`: Engranaje y diálogo de tarifas; recalcula el día y el mes al guardar. Las filas se etiquetan para el layout responsive y los comentarios se muestran completos.
+- `css/app.css`: Estilos del diálogo de configuración y presentación de actividades como tarjetas en pantallas pequeñas.
 
 ## Nota Técnica: Scripts Convencionales (No ES Modules)
 Se optó por **scripts convencionales** (`<script src="...">`) en vez de ES Modules (`type="module"`) para que la aplicación funcione directamente abierta desde el sistema de archivos (`file://`) sin necesidad de un servidor HTTP local. Las funciones se exponen en `window` para compartir entre archivos.

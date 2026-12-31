@@ -59,15 +59,20 @@
       
       <!-- Panel de Registro en Tiempo Real -->
       <div class="glass-panel">
-        <h2 class="panel-title"><i class="fa-solid fa-circle-play"></i> Registro de Llamada en Tiempo Real</h2>
+        <div class="panel-heading-with-action">
+          <h2 class="panel-title"><i class="fa-solid fa-circle-play"></i> Registro de Llamada en Tiempo Real</h2>
+          <button id="btn-rate-settings" class="settings-icon-button" type="button" title="Configurar tarifas" aria-label="Configurar tarifas de llamadas">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+          </button>
+        </div>
         
         <div class="live-tracker-box">
           <div class="live-controls-row">
             <!-- Selector de Tipo -->
             <div class="mode-selector" id="live-type-selector">
-              <button class="mode-btn active" data-type="audio"><i class="fa-solid fa-phone"></i> Audio ($0.13/m)</button>
-              <button class="mode-btn" data-type="video"><i class="fa-solid fa-video"></i> Video ($0.17/m)</button>
-              <button class="mode-btn" data-type="assignment"><i class="fa-solid fa-briefcase"></i> Assignment ($0.17/m)</button>
+              <button class="mode-btn active" data-type="audio"><i class="fa-solid fa-phone"></i> Audio ($<span data-call-rate="audio">0.13</span>/m)</button>
+              <button class="mode-btn" data-type="video"><i class="fa-solid fa-video"></i> Video ($<span data-call-rate="video">0.17</span>/m)</button>
+              <button class="mode-btn" data-type="assignment"><i class="fa-solid fa-briefcase"></i> Assignment ($<span data-call-rate="video">0.17</span>/m)</button>
             </div>
 
             <!-- Botón Iniciar/Finalizar -->
@@ -150,38 +155,6 @@
         </form>
       </div>
 
-      <!-- Tabla de Registros del Día -->
-      <div class="glass-panel">
-        <h2 class="panel-title"><i class="fa-solid fa-list-check"></i> Actividades Registradas el Día de Hoy</h2>
-        <p id="save-status" class="save-status" role="status" aria-live="polite">Los cambios se guardan automáticamente.</p>
-        
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>N.º</th>
-                <th>Actividad / Tipo</th>
-                <th>Inicio</th>
-                <th>Fin</th>
-                <th>Duración Real</th>
-                <th>Duración Pagada</th>
-                <th>Comentarios / Detalles</th>
-                <th>Subtotal</th>
-                <th style="width: 80px; text-align: center;">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="daily-activities-body">
-              <!-- Carga dinámica por app.js -->
-              <tr>
-                <td colspan="9" style="text-align: center; color: hsl(var(--text-muted)); padding: 2rem;">
-                  No hay actividades registradas para este día.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
     </section>
 
     <!-- Columna Derecha (Resúmenes e Historial) -->
@@ -198,11 +171,11 @@
             <span id="day-shift-income">$0.00 (0.0h)</span>
           </div>
           <div class="breakdown-row">
-            <span>Llamadas de Audio ($0.13/m):</span>
+            <span>Llamadas de Audio ($<span data-call-rate="audio">0.13</span>/m):</span>
             <span id="day-audio-income">$0.00 (0 min)</span>
           </div>
           <div class="breakdown-row">
-            <span>Llamadas de Video ($0.17/m):</span>
+            <span>Llamadas de Video/Assignment ($<span data-call-rate="video">0.17</span>/m):</span>
             <span id="day-video-income">$0.00 (0 min)</span>
           </div>
           <div class="breakdown-row" style="border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 0.5rem; margin-top: 0.2rem;">
@@ -250,25 +223,83 @@
         </div>
       </div>
 
-      <!-- Resguardo y Configuración -->
-      <div class="glass-panel">
-        <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Herramientas y Datos</h2>
-        
-        <div class="backup-section">
-          <button id="btn-export" class="backup-btn"><i class="fa-solid fa-file-export"></i> Exportar Copia JSON</button>
-          
-          <label for="import-file" class="backup-btn" style="cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">
-            <i class="fa-solid fa-file-import"></i> Importar Copia
-          </label>
-          <input type="file" id="import-file" accept=".json" style="display: none;">
+    </section>
 
-          <button id="btn-reset-db" class="backup-btn danger-action"><i class="fa-solid fa-trash-can"></i> Reiniciar Base de Datos</button>
-        </div>
+    <!-- Tabla de Registros del Día -->
+    <section class="glass-panel full-width-panel activity-panel">
+      <h2 class="panel-title"><i class="fa-solid fa-list-check"></i> Actividades Registradas el Día de Hoy</h2>
+      <p id="save-status" class="save-status" role="status" aria-live="polite">Los cambios se guardan automáticamente.</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>N.º</th>
+              <th>Actividad / Tipo</th>
+              <th>Inicio</th>
+              <th>Fin</th>
+              <th>Duración Real</th>
+              <th>Duración Pagada</th>
+              <th>Comentarios / Detalles</th>
+              <th>Subtotal</th>
+              <th style="text-align: center;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="daily-activities-body">
+            <!-- Carga dinámica por app.js -->
+            <tr>
+              <td colspan="9" style="text-align: center; color: hsl(var(--text-muted)); padding: 2rem;">
+                No hay actividades registradas para este día.
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+    </section>
 
+    <!-- Herramientas y Datos al final de la página -->
+    <section class="glass-panel full-width-panel tools-panel">
+      <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Herramientas y Datos</h2>
+
+      <div class="backup-section">
+        <button id="btn-export" class="backup-btn"><i class="fa-solid fa-file-export"></i> Exportar Copia JSON</button>
+
+        <label for="import-file" class="backup-btn" style="cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">
+          <i class="fa-solid fa-file-import"></i> Importar Copia
+        </label>
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+
+        <button id="btn-reset-db" class="backup-btn danger-action"><i class="fa-solid fa-trash-can"></i> Reiniciar Base de Datos</button>
+      </div>
     </section>
 
   </main>
+
+  <dialog id="rate-settings-dialog" class="rate-settings-dialog" aria-labelledby="rate-settings-title">
+    <form id="rate-settings-form">
+      <div class="rate-settings-header">
+        <h2 id="rate-settings-title"><i class="fa-solid fa-gear"></i> Tarifas de llamadas</h2>
+        <button id="btn-close-rate-settings" class="settings-icon-button" type="button" aria-label="Cerrar configuración">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p>Los cambios recalculan automáticamente los registros diarios y mensuales. Assignment comparte la tarifa de Video.</p>
+      <label class="rate-field" for="rate-audio">
+        <span>Audio <small>por minuto</small></span>
+        <span class="rate-input-wrap">$<input id="rate-audio" name="audio" type="number" min="0" step="0.01" required></span>
+      </label>
+      <label class="rate-field" for="rate-video">
+        <span>Video y Assignment <small>por minuto</small></span>
+        <span class="rate-input-wrap">$<input id="rate-video" name="video" type="number" min="0" step="0.01" required></span>
+      </label>
+      <p class="rate-settings-note">La tarifa de los turnos por hora no se modifica desde esta configuración.</p>
+      <p id="rate-settings-status" class="rate-settings-status" role="status" aria-live="polite"></p>
+      <div class="rate-settings-actions">
+        <button id="btn-cancel-rate-settings" class="backup-btn" type="button">Cancelar</button>
+        <button class="form-submit-btn" type="submit">Guardar tarifas</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="js/calculadora.js"></script>
   <script src="js/db.js"></script>

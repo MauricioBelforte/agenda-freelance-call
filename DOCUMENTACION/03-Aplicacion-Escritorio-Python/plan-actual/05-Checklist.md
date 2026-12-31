@@ -11,4 +11,8 @@
 - [x] Generar y verificar el ejecutable autónomo
 - [x] Publicar `AgendaFreelance.exe` en la Release `v1.0.0` y comprobar el tamaño y SHA-256 del asset
 - [x] Documentar resultados y actualizar este checklist
+- [x] Configurar tarifas de Audio y Video/Assignment con validación y guardado JSON atómico
+- [x] Recalcular resúmenes diarios y mensuales al guardar una nueva tarifa
+- [x] Transferir tarifas en importación/exportación y admitir copias anteriores sin tarifas
+- [x] Probar tarifa cero, rechazo de valores inválidos y conservación de los datos existentes
 - [ ] Validar manualmente el flujo completo de formularios con el cliente y definir la carpeta definitiva de datos

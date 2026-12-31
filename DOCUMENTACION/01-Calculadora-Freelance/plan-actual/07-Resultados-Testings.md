@@ -40,3 +40,10 @@
 - La edición rechazó inicio y fin iguales sin cambiar el registro; Cancelar descartó un borrador de edición.
 - En 16 cambios de viewport entre 360 y 1280 px, el ancho del documento no superó el viewport, “Hoy” permaneció dentro de su contenedor y el gradiente se mantuvo como una capa fija. Esto valida el layout y la estabilidad de estilos; no sustituye una medición visual prolongada cuadro por cuadro.
 - Las fichas y registros usados para la prueba se eliminaron al finalizar; no se alteraron las fichas existentes.
+
+## Tarifas configurables y tabla adaptable (2026-12-31)
+- `tests.html`: 18/18 pruebas aprobadas. Se verificaron tarifas de Audio y Video/Assignment, aceptación de cero, rechazo de valores negativos, backups inválidos y recálculo mensual.
+- Integración UI en contexto de navegador aislado: se agregó una llamada de Audio de 10 minutos, se cambió la tarifa a \$0.20 y el total diario y mensual se actualizaron a \$2.00; después de recargar, la tarifa siguió persistida. Las solicitudes de prueba al servidor se simularon y no se alteraron datos reales.
+- Se abrió y cerró el diálogo de tarifas en la página local con Cancelar, sin modificar la configuración del navegador del cliente.
+- En 360, 768, 1024 y 1280 px, la tabla mostró tarjetas etiquetadas en pantallas pequeñas y filas tabulares en escritorio. El ancho del documento no superó el viewport y las nueve celdas conservaron sus etiquetas; los comentarios dejaron de truncarse.
+- La sincronización real continúa informando HTTP 500 para la ficha preexistente `2026-08-14.json`; los datos locales se conservaron y esa ficha no se modificó.

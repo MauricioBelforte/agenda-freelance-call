@@ -7,6 +7,12 @@
 - Los formularios manuales especifican explícitamente que sus horas corresponden a Argentina.
 - Los días con cambios aún no respaldados se marcan en localStorage y se reenvían al iniciar o navegar; mientras sigan pendientes, la interfaz nunca los reemplaza con la copia remota.
 
+## Configuración de tarifas y tabla responsive
+- El panel de llamada en tiempo real incluye un engranaje para editar Audio y Video/Assignment por minuto; se mantienen los valores iniciales de \$0.13 y \$0.17.
+- `db.js` valida los importes, permite cero y conserva la tarifa horaria existente. Al guardar, `app.js` actualiza las etiquetas y vuelve a renderizar el día y el resumen mensual con las tarifas vigentes.
+- Las tarifas se guardan en localStorage y se incluyen en importación/exportación JSON para mantener la configuración al transferir un backup.
+- La tabla de actividades ocupa el ancho completo; en pantallas de hasta 1200 px cada fila se presenta como una tarjeta etiquetada, con comentarios sin truncar y sin scroll horizontal.
+
 ## Arquitectura de Componentes
 La calculadora de ingresos está estructurada en los siguientes módulos lógicos:
 

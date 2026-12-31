@@ -39,6 +39,18 @@ class CalculosTests(unittest.TestCase):
         }
         self.assertEqual(calcular_totales_dia(dia)["total_dia"], Decimal("8.80"))
 
+    def test_tarifas_configurables_recalculan_audio_video_y_assignment(self):
+        dia = {
+            "turnos": [],
+            "llamadas": [
+                {"id": "a", "inicio": "09:00", "fin": "09:10", "tipo": "audio"},
+                {"id": "v", "inicio": "10:00", "fin": "10:10", "tipo": "video"},
+                {"id": "x", "inicio": "11:00", "fin": "11:10", "tipo": "assignment"},
+            ],
+        }
+        tarifas = {"audio": 0.20, "video": 0.30, "hora": 7.5}
+        self.assertEqual(calcular_totales_dia(dia, tarifas)["total_dia"], Decimal("8.00"))
+
     def test_conversion_est_y_edt(self):
         self.assertEqual(
             formatear_hora_nueva_york("2026-01-10", "10:00:00"),

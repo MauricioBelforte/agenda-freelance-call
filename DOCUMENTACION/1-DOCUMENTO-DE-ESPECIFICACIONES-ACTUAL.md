@@ -8,10 +8,11 @@ Desarrollar una aplicación web interactiva local de control de tiempo y cálcul
 ### 1. Tarifas y Modalidades
 El sistema soporta dos modalidades de trabajo concurrentes o combinadas en un mismo día:
 - **Pago por minuto (Llamadas)**:
-  - **Llamada de Audio**: \$0.13 por minuto.
-  - **Llamada de Video**: \$0.17 por minuto.
+  - **Llamada de Audio**: \$0.13 por minuto inicialmente, configurable.
+  - **Llamada de Video y Assignment**: \$0.17 por minuto inicialmente, configurable y compartida entre ambos tipos.
 - **Pago por hora (Turnos)**:
   - **Turno de Guardia**: \$7.50 por hora trabajada (se tenga o no llamadas).
+- Los cambios de tarifas de llamadas se guardan automáticamente y recalculan los subtotales diarios y los totales mensuales, incluidos los registros históricos. La tarifa por hora de turnos no se modifica desde esta configuración.
 
 ### 2. Regla Especial de Redondeo para Llamadas (Minutos de Reloj)
 Para llamadas independientes cobradas por minuto:
@@ -68,6 +69,11 @@ Para llamadas independientes cobradas por minuto:
    - Las horas ingresadas manualmente para turnos se interpretan como hora de Argentina.
    - Mostrar en cada llamada la hora de Argentina y su equivalente de Estados Unidos (zona `America/New_York`, contemplando EST/EDT).
    - Las horas persistidas se normalizan a hora argentina para que cálculos, turnos y llamadas compartan la misma referencia.
+10. **Configuración de tarifas**:
+   - Permitir cambiar la tarifa por minuto de Audio y de Video/Assignment desde ambas aplicaciones.
+   - Aceptar tarifas numéricas no negativas, incluido cero; rechazar valores inválidos sin perder la configuración anterior.
+   - Persistir las tarifas en `localStorage` en web y en `data/tarifas.json` en escritorio; incluirlas en las copias JSON de importación/exportación.
+   - Recalcular inmediatamente el día y el mes al guardar una nueva tarifa. La tarifa de turnos por hora queda fuera de esta configuración.
 
 ## Decisiones de plataforma
 - La vista de doble horario satisface el mínimo solicitado. No se requiere un ajuste adicional hasta que se confirme otra regla de visualización.
