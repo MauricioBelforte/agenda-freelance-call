@@ -1,11 +1,17 @@
 # Aplicación de escritorio Python - Resultados actuales
 
+## Publicación de la Release `v1.1.0` (2026-12-31)
+- Release pública: [Agenda Freelance v1.1.0](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.1.0), basada en el commit `0cf9a1df714f8fe45dcc0c97a867a392a1552071`.
+- Asset `AgendaFreelance.exe`: 10.916.619 bytes; SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`.
+- El ejecutable descargado desde GitHub coincidió en tamaño y SHA-256 con la build validada localmente.
+- Validación asociada: 22/22 pruebas unitarias, `compileall` y build de PyInstaller aprobados. La revisión con 60 llamadas confirmó el resumen y el pie visibles; el desplazamiento manual hasta la última llamada sigue pendiente.
+
 ## Tarifas configurables y build `v1.1.0` (2026-12-31)
 - `python -m unittest discover -s tests -v`: 21/21 pruebas aprobadas, incluyendo persistencia atómica, corrupción de tarifas, cero, rechazo de valores inválidos, importación/exportación y compatibilidad con backups anteriores.
 - `python -m compileall -q app.py almacenamiento.py calculos.py tests`: correcto; Pylance no encontró errores de sintaxis en los archivos Python modificados.
 - PyInstaller generó `dist/AgendaFreelance.exe`; el proceso permaneció activo durante la comprobación de inicio.
 - Ejecutable: 10.913.573 bytes. SHA-256: `12C6C3BEC153CC88AC9167DB6FB42C2231AF250EAA47DC6235910DCAF42B40E3`.
-- La Release pública `v1.1.0` queda pendiente de confirmación; `v1.0.0` sigue siendo la última Release pública.
+- Esta build preliminar de `v1.1.0` fue reemplazada por la build final publicada, detallada al inicio de este documento.
 
 ## Resultado automatizado en Windows
 - `python -m unittest discover -s tests -v`: 14/14 pruebas aprobadas, incluyendo el guardado al cerrar y mantener abierta la ventana si falla.
@@ -22,8 +28,8 @@ La suite actual de 14 pruebas cubre cálculos de llamadas y turnos, límites/sol
 ## Limitación pendiente
 No se completó el ingreso interactivo en los campos de Tkinter mediante la automatización disponible. No se sortearon las restricciones de interacción nativa; la validación manual integral de altas/ediciones y la carpeta definitiva de datos quedan para la sesión con el cliente.
 
-## Verificación de distribución
-- Release pública `v1.0.0`: [Agenda Freelance para Windows](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.0.0).
+## Verificación de distribución anterior (`v1.0.0`)
+- Release pública anterior `v1.0.0`: [Agenda Freelance para Windows](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.0.0).
 - GitHub confirma el asset `AgendaFreelance.exe` con tamaño de 10.911.770 bytes y digest SHA-256 `712304d2857f5f16a9cb71851e63e1f6d0c351f7710c4e514926971551480d09`, coincidente con el ejecutable probado.
 - Se mantiene la limitación anterior: la publicación no reemplaza la validación manual integral de los formularios ni confirma con el cliente la ubicación definitiva de datos.
 

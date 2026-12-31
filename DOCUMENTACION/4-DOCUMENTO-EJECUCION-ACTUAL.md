@@ -59,7 +59,7 @@ El servidor PowerShell (`backup_server.ps1`) levanta un servidor en `http://loca
 - Sincroniza datos entre localStorage y archivos JSON
 
 ## Logs de Ejecución Recientes
-- **2026-12-31 (tarifas y responsive)**: suites web 18/18 y escritorio 21/21; flujo UI web aislado recalculó \$2.00 diario y mensual al cambiar Audio a \$0.20; tabla sin desbordamiento entre 360 y 1280 px. Ejecutable `v1.1.0` construido, 10.913.573 bytes, SHA-256 `12C6C3BEC153CC88AC9167DB6FB42C2231AF250EAA47DC6235910DCAF42B40E3`; Release pública pendiente de confirmación.
+- **2026-12-31 (tarifas y responsive)**: suites web 18/18 y escritorio 21/21; flujo UI web aislado recalculó \$2.00 diario y mensual al cambiar Audio a \$0.20; tabla sin desbordamiento entre 360 y 1280 px. La build preliminar de 10.913.573 bytes fue reemplazada por la build publicada en la Release `v1.1.0`, detallada abajo.
 - **2026-12-31**: Se completó la edición/numeración de llamadas, la presentación Argentina/Nueva York, el autoguardado web con cola de reintentos y la aplicación paralela Tkinter. Se corrigió la lectura JSON del servidor para Windows PowerShell 5.1; suite web 15/15, suite escritorio 12/12, endpoints válidos y recuperación temporal desde backup verificados. La ficha `2026-08-14.json` permanece ilegible y sin backup válido; no se modificó.
 - **2026-07-29**: Fix en `js/app.js` — Se eliminó la desestructuración de `window` al inicio del script que causaba que el reloj no se iniciara (mostraba `00:00:00`). Ahora el reloj se inicia de forma independiente y se accede a las funciones mediante `window.xxx`.
 - **2026-07-31**: Implementación del Sistema de Respaldo Automático (Componente 02):
@@ -73,13 +73,13 @@ El servidor PowerShell (`backup_server.ps1`) levanta un servidor en `http://loca
   - Se documentó el componente en `DOCUMENTACION/02-Sistema-Respaldo-Automatico/`
 
 ## Distribución de la aplicación de escritorio
-- Última Release pública: [Agenda Freelance para Windows v1.0.0](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.0.0).
-- Nuevo ejecutable local para `v1.1.0`: `agenda-escritorio/dist/AgendaFreelance.exe` (10.913.573 bytes; SHA-256 `12C6C3BEC153CC88AC9167DB6FB42C2231AF250EAA47DC6235910DCAF42B40E3`). La publicación de la Release queda pendiente de confirmación.
+- Última Release pública: [Agenda Freelance para Windows v1.1.0](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.1.0).
+- Asset publicado: `AgendaFreelance.exe`, 10.916.619 bytes, SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`; se descargó de GitHub y se verificó que coincide con la build validada.
 - Los datos no se incluyen en el ejecutable: se guardan en `data` junto a este. Para trasladarlos, copiar esa carpeta; la web y el escritorio conservan almacenes separados.
-- Verificación vigente: suite web 18/18; suite escritorio 21/21; compilación Python, sintaxis JavaScript, build y smoke test del ejecutable aprobados. La validación manual completa de formularios Tkinter y la ubicación definitiva de datos siguen pendientes con el cliente.
-- Se incorporaron tarifas configurables de Audio y Video/Assignment para la web y el escritorio. La siguiente versión del ejecutable es `v1.1.0`; la publicación pública queda pendiente de confirmación.
+- Verificación vigente: 22/22 pruebas Python, `compileall`, build aislada y revisión web entre 320 y 1920 px aprobados. Con 60 llamadas se verificó la visibilidad del resumen y el pie; queda pendiente confirmar manualmente que el desplazamiento alcance la última llamada. La validación integral de formularios Tkinter y la ubicación definitiva de datos también siguen pendientes con el cliente.
+- Se incorporaron tarifas configurables de Audio y Video/Assignment para la web y el escritorio en la Release pública `v1.1.0`.
 
 ## Logs de Ejecución Recientes
 - **2026-07-29**: Fix en `js/app.js` — Se eliminó la desestructuración de `window` al inicio del script que causaba que el reloj no se iniciara (mostraba `00:00:00`). Ahora el reloj se inicia de forma independiente y se accede a las funciones mediante `window.xxx`.
 - No se han registrado errores de compilación.
-- **2026-12-31 (legibilidad y tabla de escritorio)**: Web revisada entre 320 y 1920 px; el documento no excedió el viewport. Escritorio: 22/22 pruebas unitarias, `compileall` y build aislada de PyInstaller aprobados. La captura de la app de prueba con 60 llamadas mostró resumen y estado visibles; la automatización no confirmó el desplazamiento hasta la última fila. Build local `agenda-escritorio/dist/AgendaFreelance-actualizada.exe`: 10.916.619 bytes, SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`; no publicada.
+- **2026-12-31 (legibilidad y tabla de escritorio)**: Web revisada entre 320 y 1920 px; el documento no excedió el viewport. Escritorio: 22/22 pruebas unitarias, `compileall` y build aislada de PyInstaller aprobados. La captura de la app de prueba con 60 llamadas mostró resumen y estado visibles; la automatización no confirmó el desplazamiento hasta la última fila. La build local `agenda-escritorio/dist/AgendaFreelance-actualizada.exe` (10.916.619 bytes; SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`) se publicó como `AgendaFreelance.exe` en la Release `v1.1.0`.

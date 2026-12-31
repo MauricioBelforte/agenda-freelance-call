@@ -87,7 +87,7 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Recalcular automáticamente los resúmenes diarios y mensuales en ambas versiones
 - [x] Completar el diseño de tarjetas responsive para actividades y lectura de comentarios
 - [x] Ejecutar las suites web y escritorio y generar el ejecutable `v1.1.0`
-- [ ] Publicar la Release pública `v1.1.0` después de la confirmación del usuario
+- [x] Publicar la Release pública `v1.1.0`, adjuntar el ejecutable y verificar tamaño y SHA-256
 
 ## Fase 13: Legibilidad y ventana adaptable
 - [x] Ampliar fuentes y reducir márgenes de la web en pantallas de escritorio
