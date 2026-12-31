@@ -62,3 +62,9 @@ No se completó el ingreso interactivo en los campos de Tkinter mediante la auto
 - `calculos.validar_intervalo_llamada` y sus pruebas se actualizaron para permitir segundos distintos dentro del mismo minuto y rechazar solo instantes iguales.
 - `python -m unittest discover -s tests -v`: 24/24 pruebas aprobadas.
 - `python -m compileall -q app.py almacenamiento.py calculos.py tests`: correcto.
+
+## Publicación de ejecutable v1.1.1 (2026-12-31)
+- Se generó `dist/staging/AgendaFreelance.exe` con PyInstaller 6.22.3 y Python 3.12.10; el ejecutable habitual no se pudo sobrescribir porque había dos instancias en uso.
+- GitHub publicó el archivo como asset de la Release `v1.1.1`: 10.913.745 bytes; SHA-256 `04E910E8CEF8109F4FEF19E4A0F7F4B9651AD48459E31BAA14997BBA85E01D0C`.
+- La API de GitHub confirmó el estado `uploaded`, el tamaño y el digest SHA-256; la release quedó pública y marcada como la más reciente.
+- La suite Python aprobó 24/24 pruebas y `compileall` finalizó correctamente. No se incluyeron datos del cliente en el ejecutable.

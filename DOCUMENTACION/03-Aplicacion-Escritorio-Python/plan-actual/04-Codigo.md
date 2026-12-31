@@ -14,19 +14,19 @@ Prototipo funcional implementado como producto independiente de la web. Guarda u
 - `calculos.py`: valida que las horas de llamadas sean distintas a nivel de segundo, sin impedir duraciones positivas menores a un minuto.
 - `requirements.txt`: dependencia `tzdata`.
 - `ejecutar.bat`, `crear_ejecutable.bat`: inicio local y empaquetado con PyInstaller.
-- `dist/AgendaFreelance.exe`: artefacto de build local; se genera y valida, no se mantiene como fuente versionada.
+- `dist/staging/AgendaFreelance.exe`: build local de la versión publicada `v1.1.1`; los ejecutables son artefactos y no se mantienen como fuente versionada.
 
 ## Verificación
-22/22 pruebas unitarias y `compileall` fueron verificados en Windows para la versión actual. Al cerrar con la X se vuelve a guardar el día; la ventana solo se cierra si el guardado final funciona. El ejecutable `v1.1.0` se construyó como `dist/AgendaFreelance.exe` con PyInstaller. La medición del resumen mensual con 365 fichas indexadas y las 31 del mes cargadas fue de 0,09 s. Con 60 registros sintéticos se confirmó visualmente que la barra alcanza la fila 60 y deja visibles resumen y estado; la aceptación manual completa de formularios y la ubicación definitiva de datos quedan pendientes.
+24/24 pruebas unitarias y `compileall` fueron verificados en Windows para la versión actual. Al cerrar con la X se vuelve a guardar el día; la ventana solo se cierra si el guardado final funciona. El ejecutable `v1.1.1` se construyó con PyInstaller y se publicó como asset de GitHub. La medición del resumen mensual con 365 fichas indexadas y las 31 del mes cargadas fue de 0,09 s. Con 60 registros sintéticos se confirmó visualmente que la barra alcanza la fila 60 y deja visibles resumen y estado; la aceptación manual completa de formularios y la ubicación definitiva de datos quedan pendientes.
 
 ## Distribución
-- Release pública actual `v1.1.0`: [Agenda Freelance para Windows](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.1.0).
-- Asset publicado: `AgendaFreelance.exe`, 10.916.619 bytes, SHA-256 `85783557D76136ED965F99A31EBCE6C0ABAE79B966F46C88FA1C9FDF080A2F37`; descargado y verificado contra la build validada.
+- Release pública actual `v1.1.1`: [Agenda Freelance para Windows](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.1.1).
+- Asset publicado: `AgendaFreelance.exe`, 10.913.745 bytes, SHA-256 `04E910E8CEF8109F4FEF19E4A0F7F4B9651AD48459E31BAA14997BBA85E01D0C`; GitHub confirmó el tamaño y el digest de la build.
 - La build preliminar de tarifas (`v1.1.0`, 10.913.573 bytes, SHA-256 `12C6C3BEC153CC88AC9167DB6FB42C2231AF250EAA47DC6235910DCAF42B40E3`) fue reemplazada por la build publicada.
 - Release anterior `v1.0.0`: [Agenda Freelance para Windows](https://github.com/MauricioBelforte/agenda-freelance-call/releases/tag/v1.0.0).
 - El ejecutable no contiene la carpeta `data`; las fichas JSON se crean junto al `.exe` y deben copiarse aparte al migrar de PC.
 - Build final: `dist/AgendaFreelance-actualizada.exe`, publicada en GitHub como `AgendaFreelance.exe`. Se generó sin reemplazar el `AgendaFreelance.exe` que permanecía abierto ni incluir datos sintéticos.
-- Build local regenerada el 2026-12-31 desde el mismo código Python: `dist/AgendaFreelance.exe`, 10.915.058 bytes, SHA-256 `2BA45D9187DB7A5E378E89168CECCF21B75DD4B74E1BD581A53141F4F96FA70`. La corrección reciente del selector mensual es exclusiva de CSS web y no modifica la app de escritorio; la Release pública `v1.1.0` no fue reemplazada.
+- La build local `v1.1.1` se generó en `dist/staging/AgendaFreelance.exe` porque el ejecutable habitual seguía abierto; se publicó sin incluir datos del cliente.
 
 ## Ajustes de ventana y tabla
 - `app.py`, `AgendaApp.__init__`: calcula geometría inicial y tamaño mínimo sin superar la resolución de pantalla.

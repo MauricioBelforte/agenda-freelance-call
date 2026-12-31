@@ -21,3 +21,4 @@
 - [x] Verificar con 60 llamadas sintéticas que se rendericen todas y que el resumen y el estado sigan visibles
 - [x] Generar una build local actualizada sin reemplazar el ejecutable que permanecía abierto
 - [x] Confirmar manualmente con 60 llamadas sintéticas que el scroll permite llegar a la última llamada
+- [x] Publicar `AgendaFreelance.exe` actualizado como asset de la Release `v1.1.1` y comprobar su tamaño y SHA-256

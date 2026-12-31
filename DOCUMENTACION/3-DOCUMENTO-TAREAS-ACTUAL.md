@@ -131,3 +131,8 @@ Este checklist detalla el estado actual del desarrollo del proyecto global.
 - [x] Mostrar Audio, Video y Assignment sin el prefijo «Llamada»
 - [x] Conservar los valores internos de las categorías
 - [x] Verificar en el navegador las opciones visibles sin modificar registros
+
+## Fase 20: Publicación del ejecutable actualizado
+- [x] Generar el ejecutable Windows con la validación horaria vigente
+- [x] Publicar `AgendaFreelance.exe` como asset de la Release `v1.1.1`
+- [x] Verificar el tamaño y SHA-256 del asset publicado y actualizar la documentación
